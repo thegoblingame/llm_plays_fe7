@@ -1,0 +1,7 @@
+Chapter 7 — Siblings Abroad cleared in four turns on the first attempt, with no casualties.
+
+- Accepted Chapter 7x — The Black Shadow.
+- Saved in slot 2 and stopped at Preparations.
+- Updated and verified both handover files and captured the final screenshot.
+
+PLAYTHROUGH_RESULT=WON

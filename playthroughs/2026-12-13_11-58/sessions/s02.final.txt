@@ -1,0 +1,5 @@
+Chapter 3 completed in 7 turns on the first attempt. All five allies survived, Wil joined, and Kent reached level 5.
+
+Saved in slot 2. Chapter 4 is loaded at turn 1, untouched. The run state and strategy notes are updated.
+
+PLAYTHROUGH_RESULT=WON

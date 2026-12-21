@@ -1,0 +1,10 @@
+Chapter 8 won on turn 13, first attempt.
+
+- Erk defeated Yogi.
+- Serra fell to the ballista and withdrew.
+- Lyn received the Lancereaver.
+- Saved in slot 2 and updated both handover files.
+
+Chapter 9 — A Grim Reunion is ready on the Preparations screen.
+
+PLAYTHROUGH_RESULT=WON

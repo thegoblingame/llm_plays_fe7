@@ -1,0 +1,5 @@
+Chapter 1 — Footsteps of Fate won on turn 8, first attempt. All three allies survived. Lyn reached level 3 and Kent reached level 2.
+
+Saved to slot 2. Chapter 2 — Sword of Spirits is loaded at turn 1. Strategy notes and run state are updated.
+
+PLAYTHROUGH_RESULT=WON

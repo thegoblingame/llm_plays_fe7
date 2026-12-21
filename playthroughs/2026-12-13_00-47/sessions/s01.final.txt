@@ -1,0 +1,10 @@
+**Prologue — A Girl from the Plains completed** on turn 8, first attempt.
+
+- Lyn reached level 2 without taking damage.
+- No casualties or healing items used.
+- Saved in the existing slot 2.
+- Updated and verified both handover files.
+
+Chapter 1 — Footsteps of Fate is loaded on turn 1, ready for session s02. The title card and final screenshot are recorded.
+
+PLAYTHROUGH_RESULT=WON

@@ -1,0 +1,20 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "agent": "codex",
+  "mode": "lyn",
+  "current_chapter": "Chapter 2 — Sword of Spirits",
+  "attempts": 1,
+  "completed": [
+    {
+      "chapter": "Prologue — A Girl from the Plains",
+      "attempts": 1,
+      "session": "s01"
+    },
+    {
+      "chapter": "Chapter 1 — Footsteps of Fate",
+      "attempts": 1,
+      "session": "s02"
+    }
+  ]
+}

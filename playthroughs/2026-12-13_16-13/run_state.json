@@ -1,0 +1,15 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "agent": "codex",
+  "mode": "lyn",
+  "current_chapter": "Chapter 7x — The Black Shadow (gaiden)",
+  "attempts": 1,
+  "completed": [
+    {
+      "chapter": "Chapter 7 — Siblings Abroad",
+      "attempts": 1,
+      "session": "s01"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Chapter 4 won on the first attempt. Natalie survived, Dorcas joined, and all six allies survived.
+
+Saved in slot 2. Chapter 5 — Beyond the Borders is loaded at turn 1, untouched. Run state and strategy notes are updated.
+
+PLAYTHROUGH_RESULT=WON

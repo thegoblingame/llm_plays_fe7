@@ -1,0 +1,7 @@
+**Lyn’s Tale complete!** Chapter 10 was won on turn 11 in one attempt, with no casualties.
+
+Wallace defeated Lundgren, and Lyn seized the gate. I accepted the default Eliwood Hard selection, saved in slot 2, and left “Would you like to continue playing?” unanswered.
+
+Updated and verified both bookkeeping files. Final screenshot saved.
+
+PLAYTHROUGH_RESULT=WON

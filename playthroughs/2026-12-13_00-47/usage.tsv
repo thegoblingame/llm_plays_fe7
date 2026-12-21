@@ -1,0 +1,3 @@
+date	tag	result	input	cache_write	cache_read	output	thinking	cost_usd	turns	duration_s
+2026-12-13 00:50:59	s01	WON	45819	0	1754240	2843	73	0	1	229
+2026-12-13 00:57:50	s02	WON	66721	0	3767424	4660	683	0	1	411

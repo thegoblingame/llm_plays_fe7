@@ -1,0 +1,99 @@
+{
+  "model": "fable",
+  "effort": "high",
+  "mode": "eliwood",
+  "current_chapter": "Chapter 29 — Cog of Destiny",
+  "attempts": 1,
+  "completed": [
+    {
+      "chapter": "Chapter 11 — Another Journey",
+      "attempts": 1,
+      "session": "s01"
+    },
+    {
+      "chapter": "Chapter 12 — Birds of a Feather",
+      "attempts": 1,
+      "session": "s02"
+    },
+    {
+      "chapter": "Chapter 13 — In Search of Truth",
+      "attempts": 1,
+      "session": "s03"
+    },
+    {
+      "chapter": "Chapter 13x — The Peddler Merlinus (gaiden)",
+      "attempts": 1,
+      "session": "s04"
+    },
+    {
+      "chapter": "Chapter 14 — False Friends",
+      "attempts": 1,
+      "session": "s05"
+    },
+    {
+      "chapter": "Chapter 16 — Noble Lady of Caelin",
+      "attempts": 1,
+      "session": "s06"
+    },
+    {
+      "chapter": "Chapter 17 — Whereabouts Unknown",
+      "attempts": 1,
+      "session": "s07"
+    },
+    {
+      "chapter": "Chapter 17x — The Port of Badon (gaiden)",
+      "attempts": 1,
+      "session": "s08"
+    },
+    {
+      "chapter": "Chapter 18 — Pirate Ship",
+      "attempts": 2,
+      "session": "s09"
+    },
+    {
+      "chapter": "Chapter 19 — The Dread Isle",
+      "attempts": 1,
+      "session": "s10"
+    },
+    {
+      "chapter": "Chapter 20 — Dragon's Gate",
+      "attempts": 1,
+      "session": "s11"
+    },
+    {
+      "chapter": "Chapter 21 — New Resolve",
+      "attempts": 1,
+      "session": "s12"
+    },
+    {
+      "chapter": "Chapter 22 — Kinship's Bond",
+      "attempts": 1,
+      "session": "s13"
+    },
+    {
+      "chapter": "Chapter 23 — Living Legend",
+      "attempts": 1,
+      "session": "s14"
+    },
+    {
+      "chapter": "Chapter 24 — Four-Fanged Offense (24a Linus version / 24b Lloyd version)",
+      "attempts": 1,
+      "session": "s15"
+    },
+    {
+      "chapter": "Chapter 26 — Unfulfilled Heart",
+      "attempts": 1,
+      "session": "s16"
+    },
+    {
+      "chapter": "Chapter 27 — Pale Flower of Darkness",
+      "attempts": 1,
+      "session": "s17"
+    },
+    {
+      "chapter": "Chapter 28 — Battle before Dawn",
+      "attempts": 3,
+      "session": "s18"
+    }
+  ]
+}

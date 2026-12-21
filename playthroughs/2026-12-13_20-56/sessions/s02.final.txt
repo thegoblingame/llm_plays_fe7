@@ -1,0 +1,7 @@
+Chapter 9 — A Grim Reunion won on turn 9, first attempt, with no casualties.
+
+Wallace promoted to General. Lyn reached level 9 and defeated Eagler.
+
+Saved in slot 2. Chapter 10 — The Distant Plains is ready at Preparations. Both handoff files are updated and verified.
+
+PLAYTHROUGH_RESULT=WON

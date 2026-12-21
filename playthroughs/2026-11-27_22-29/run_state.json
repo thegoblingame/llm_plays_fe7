@@ -1,0 +1,14 @@
+{
+  "model": "opus",
+  "effort": "high",
+  "mode": "hector",
+  "current_chapter": "Chapter 12 — Birds of a Feather",
+  "attempts": 0,
+  "completed": [
+    {
+      "chapter": "Chapter 11 — Another Journey",
+      "attempts": 1,
+      "session": "s01"
+    }
+  ]
+}

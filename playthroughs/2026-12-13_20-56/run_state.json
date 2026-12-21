@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "agent": "codex",
+  "mode": "lyn",
+  "current_chapter": "Lyn's Tale complete",
+  "attempts": 0,
+  "completed": [
+    {
+      "chapter": "Chapter 8 — Vortex of Strategy",
+      "attempts": 1,
+      "session": "s01"
+    },
+    {
+      "chapter": "Chapter 9 — A Grim Reunion",
+      "attempts": 1,
+      "session": "s02"
+    },
+    {
+      "chapter": "Chapter 10 — The Distant Plains",
+      "attempts": 1,
+      "session": "s03"
+    }
+  ]
+}

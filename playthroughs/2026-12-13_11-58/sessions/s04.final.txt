@@ -1,0 +1,5 @@
+Chapter 5 — Beyond the Borders won on turn 5, first attempt. All eight allies survived, including recruits Serra and Erk.
+
+Saved in slot 2. Chapter 6 — Blood of Pride is ready on turn 1. Strategy notes and run state are updated and verified.
+
+PLAYTHROUGH_RESULT=WON

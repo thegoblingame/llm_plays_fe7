@@ -1,0 +1,5 @@
+Chapter 2 won on turn 7, with all three allies surviving. Lyn obtained the Mani Katti.
+
+Saved in slot 2. Chapter 3 is loaded at turn 1, with no units moved. Both handover files are updated and verified.
+
+PLAYTHROUGH_RESULT=WON

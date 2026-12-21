@@ -1,0 +1,30 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "agent": "codex",
+  "mode": "lyn",
+  "current_chapter": "Chapter 6 — Blood of Pride",
+  "attempts": 1,
+  "completed": [
+    {
+      "chapter": "Chapter 2 — Sword of Spirits",
+      "attempts": 1,
+      "session": "s01"
+    },
+    {
+      "chapter": "Chapter 3 — Band of Mercenaries",
+      "attempts": 1,
+      "session": "s02"
+    },
+    {
+      "chapter": "Chapter 4 — In Occupation's Shadow",
+      "attempts": 1,
+      "session": "s03"
+    },
+    {
+      "chapter": "Chapter 5 — Beyond the Borders",
+      "attempts": 1,
+      "session": "s04"
+    }
+  ]
+}
