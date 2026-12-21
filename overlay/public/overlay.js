@@ -10,9 +10,34 @@
 const el = {
   roster: document.getElementById("roster"),
   feed: document.getElementById("feed"),
+  status: document.getElementById("status"),
+  statusChapter: document.getElementById("status-chapter"),
+  statusRun: document.getElementById("status-run"),
   unrecruited: document.getElementById("unrecruited"),
   dead: document.getElementById("dead"),
+  milk: document.getElementById("milk"),
+  rip: document.getElementById("rip"),
 };
+
+// ------------------------------------------------------------ decorations
+
+/*
+ * milk.png and rip.png are drawn at their own pixel size and shape, read from the
+ * files when the page loads, so resizing one in an image editor is all it takes
+ * (then refresh the page, or the OBS source). The CSS still caps each to its space
+ * (the carton to its strip, the stone to the gap between the strips), and the shape
+ * holds when the cap bites. --milk-width / --rip-width and the CSS aspect ratios are
+ * only what is used if a file cannot be read.
+ */
+function sizeDecoration(box, file, widthVar, tiles, axis) {
+  const img = new Image();
+  img.onload = () => {
+    document.documentElement.style.setProperty(widthVar, img.naturalWidth + "px");
+    box.style.aspectRatio = img.naturalWidth + " / " + img.naturalHeight;
+    fitTiles(tiles, tiles.children.length, axis); // the tile box just changed size
+  };
+  img.src = file + "?v=" + Date.now(); // never a cached copy of an edited file
+}
 
 // ------------------------------------------------------------ roster
 
@@ -235,8 +260,38 @@ function renderTiles(container, list, axis) {
 
 // ------------------------------------------------------------ wiring
 
-// state.chapter is still in every frame from the server; nothing draws it now.
+// ------------------------------------------------------------ status
+
+const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
+
+/*
+ * Two small lines above the roster:
+ *   Chapter 28, Attempt 2
+ *   Hector Hard Mode
+ * Any part the server does not know is left out ("Chapter 28", "Hector Mode"); with
+ * nothing at all the header hides. The prologue and the final chapter keep their names.
+ * At this size a long first line ("Final Chapter, Attempt 1") is wider than the strip,
+ * so it wraps, and "Attempt N" is one unbreakable piece so it moves down whole.
+ */
+function renderStatus(state) {
+  const n = (state.chapter || {}).num;
+  const name = !n ? "" : /^\d/.test(n) ? "Chapter " + n : n === "Final" ? "Final Chapter" : n;
+  const attempt = state.attempt ? "Attempt " + state.attempt : "";
+  const chapter = [name, attempt].filter(Boolean).join(", ");
+  const run = state.mode ? [cap(state.mode), cap(state.difficulty), "Mode"].filter(Boolean).join(" ") : "";
+  const keep = document.createElement("span");
+  keep.className = "nowrap";
+  keep.textContent = attempt;
+  el.statusChapter.replaceChildren(name && attempt ? name + ", " : name, keep);
+  el.statusRun.textContent = run;
+  el.statusChapter.hidden = !chapter;
+  el.statusRun.hidden = !run;
+  el.status.hidden = !chapter && !run;
+}
+
 function render(state) {
+  // The header first: the roster measures what is left of its column.
+  renderStatus(state);
   renderRoster(state.units);
   renderFeed(state.feed);
   renderTiles(el.unrecruited, state.unrecruited, "cols");
@@ -258,6 +313,9 @@ function connect() {
 
 // ?preview paints a dark backdrop so the layout is visible outside OBS.
 if (location.search.includes("preview")) document.body.classList.add("preview");
+
+sizeDecoration(el.milk, "/milk.png", "--milk-width", el.unrecruited, "cols");
+sizeDecoration(el.rip, "/rip.png", "--rip-width", el.dead, "rows");
 
 // ?once renders a single snapshot and holds no connection, so a headless
 // screenshot terminates instead of waiting on the stream forever.

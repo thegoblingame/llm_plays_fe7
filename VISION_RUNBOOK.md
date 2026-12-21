@@ -80,7 +80,7 @@ time it started, and **everything a session writes goes inside that folder**:
 
 ```
 C:/Users/khaaa/Desktop/fe7_llm_experiments/llm_plays_fe7/playthroughs/<YYYY-MM-DD_HH-MM>/
-  run_state.json            current chapter, attempts at it, chapters done, the dead and the unrecruited
+  run_state.json            current chapter, attempts at it, chapters done
   CURRENT_RUN_STRATEGY.md   strategy and per-chapter notes in prose
   screenshots/   every screenshot you take
   sessions/      transcripts and MCP configs (written by the loop, not by you)
@@ -90,7 +90,7 @@ C:/Users/khaaa/Desktop/fe7_llm_experiments/llm_plays_fe7/playthroughs/<YYYY-MM-D
 
 **Which folder is yours:**
 
-- **Started by the loop:** the one-line header above this runbook names your playthrough
+- **Started by the loop:** the session header (the short message your session starts with) names your playthrough
   folder. It already exists with `run_state.json`, `CURRENT_RUN_STRATEGY.md` and the
   subfolders inside. Use it and nothing else.
   Never create a second folder, and never write into another playthrough's folder.
@@ -118,9 +118,7 @@ C:/Users/khaaa/Desktop/fe7_llm_experiments/llm_plays_fe7/playthroughs/<YYYY-MM-D
       "attempts": 1,
       "session": "s02"
     }
-  ],
-  "dead": ["Sain"],
-  "unrecruited": ["Dorcas"]
+  ]
 }
 ```
 
@@ -132,12 +130,10 @@ C:/Users/khaaa/Desktop/fe7_llm_experiments/llm_plays_fe7/playthroughs/<YYYY-MM-D
 | `current_chapter` | The chapter being played, **verbatim** as its `### ` heading reads in `CURRENT_RUN_STRATEGY.md`. That heading is how you find your section: search for the exact string. |
 | `attempts`        | Attempts made at `current_chapter`, **including the one in progress**. You add 1 at the start of every attempt. 0 means nobody has started it yet.                       |
 | `completed`       | One entry per chapter won, in order, with the attempts it took and the session tag that won it. Appended at handover.                                                    |
-| `dead`            | Your units that have died, in the order they fell. Names as the game shows them.                                                                                         |
-| `unrecruited`     | Recruitable units that never joined, in the order the chances were missed.                                                                                               |
 
-Edit it in place with small, exact changes, and keep it valid JSON — the overlay and the
+Edit it in place with small, exact changes, and keep it valid JSON — the loop and the
 next session both read it, and a file that does not parse is a file nobody can read. Never
-remove or reorder entries in the three lists.
+remove or reorder entries in `completed`.
 
 Everywhere this runbook says "the playthrough folder", it means this folder. Old playthroughs
 live under `archive/`; never read from or write to them.
@@ -147,8 +143,7 @@ live under `archive/`; never read from or write to them.
 ## Before you start
 
 1. **Read `run_state.json` in the playthrough folder.** `current_chapter` is the chapter
-   you are playing, `attempts` is how many times it has been tried, and `dead` and
-   `unrecruited` tell you who is not coming.
+   you are playing, `attempts` is how many times it has been tried.
 
    **Then add 1 to `attempts`**, and save the file. Do this for **every attempt on a
    chapter**: each time you are about to play it from its start, open `run_state.json` and
@@ -180,10 +175,10 @@ live under `archive/`; never read from or write to them.
 
 ## Your tools
 
-| Tool                  | Use it for                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `mgba_screenshot`     | A picture of the screen, saved to a path you choose. This is how you see the game, and the only way. Take one before every decision and after every action. See "Screenshots" below.                                                                                                                                                                                                                                                                               |
-| `mgba_press_sequence` | Every input to the game. Pass `presses`, an ordered list of buttons (`A`, `B`, `Start`, `Select`, `Up`, `Down`, `Left`, `Right`, `L`, `R`); an entry can be an object such as `{"buttons":["A"],"frames":3,"release_frames":40}` to hold longer or pause after a press. The call waits until every press has run, so a screenshot right after it shows the result. Use `release_frames` on the last press to let an animation or a phase play out before you look. |
+| Tool                  | Use it for                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `mgba_screenshot`     | A picture of the screen. This is how you see the game, and the only way. Take one before every decision and after every action. See "Screenshots" below.                                                                                                                                                                                                                                                                                                                                         |
+| `mgba_press_sequence` | Every input to the game. Pass `presses`, an ordered list of buttons (`A`, `B`, `Start`, `Select`, `Up`, `Down`, `Left`, `Right`, `L`, `R`). Write an entry as `"A:40"` to pause for 40 frames after that press; an entry can also be an object such as `{"buttons":["A"],"frames":6}` to hold a button longer. The call waits until every press has run, so a screenshot right after it shows the result. Put a pause on the last press to let an animation or a phase play out before you look. |
 
 Those are the only two. See "The one rule" at the top.
 
@@ -206,18 +201,10 @@ When in doubt, take the screenshot. It changes nothing in the game, and the file
 
 #### How to take one
 
-Always pass an explicit `path`. Omitting it writes to the system temp folder, where the file
-will be lost, and passing an existing path overwrites it silently. Save every screenshot into
-the playthrough folder's `screenshots/` subfolder, with a name that says when and why:
-
-```
-<playthrough folder>/screenshots/<YYYY-MM-DD>_<session>_ch<chapter>_t<turn>_<what>.png
-```
-
-For example `.../playthroughs/2026-09-26_14-30/screenshots/2026-09-26_s03_ch12_t03_boss-forecast.png`
-or `.../screenshots/2026-09-26_s03_ch12_t00_objective.png`. Use the absolute path when you
-call the tool. If you take more than one on the same turn for the same reason, add a suffix
-(`-2`, `-3`) rather than overwriting.
+You do not choose where a screenshot is saved. Each one goes into the playthrough folder's
+`screenshots/` subfolder under a numbered name such as `s03_0042.png`, and the tool's reply
+gives you that name. You may pass a short `label` (for example `boss-forecast`), which becomes
+part of the file name: `s03_0042_boss-forecast.png`.
 
 **Keep every screenshot. Never delete or overwrite one.** They are part of the run's record.
 
@@ -340,9 +327,7 @@ exactly:
 PLAYTHROUGH_RESULT=WON
 ```
 
-`WON` starts the next session on the next chapter. The only other result is
-`PLAYTHROUGH_RESULT=RETRY`, and only when the attempt limit is reached (see "When the attempt
-limit is reached" below): it starts a fresh session on the same chapter. Otherwise there is
+`WON` starts the next session on the next chapter. It is the only result. There is
 no result line for a lost chapter or for being stuck, because neither one ends the session:
 keep playing until the chapter is won. A missing result line is treated as a crash, and the
 loop waits before starting a new session on the same chapter.
@@ -375,13 +360,6 @@ loop waits before starting a new session on the same chapter.
 
 Once the next chapter has loaded, make these changes to `run_state.json`, and no others:
 
-- **`dead`**: append every one of _your_ units that died this chapter. Use the name the game
-  shows, one string each. The deaths you saw on screen and your own summary are the
-  sources. Only the attempt that won counts: restarting a lost chapter brings back everyone
-  who fell in the lost attempt.
-- **`unrecruited`**: compare your chapter's **Recruits** table in `CURRENT_RUN_STRATEGY.md`
-  against who actually joined. Append every recruitable unit that did not. A unit you failed
-  to recruit and then killed goes here, not in `dead` — it was never yours.
 - **`completed`**: append `{ "chapter": <current_chapter>, "attempts": <attempts>,
 "session": <your tag> }`.
 - **`current_chapter`**: set it to the heading of the chapter that has just loaded, copied
@@ -390,14 +368,11 @@ Once the next chapter has loaded, make these changes to `run_state.json`, and no
   loaded, not by the next heading in the file.
 - **`attempts`**: set it to `0`. The next session adds 1 when it starts.
 
-The overlay draws `dead` and `unrecruited` left to right in the order written, so append
-only.
-
 ### When the chapter is lost
 
 Play the chapter again - Press through the game over,
 and from the title screen pick the save slot already in use and choose Restart Chapter.
-Units that fell in the lost attempt are back, so do not add them to `dead`. Work out what
+Units that fell in the lost attempt are back. Work out what
 went wrong, change the plan, and keep going until the chapter is won.
 
 **Every restart is a new attempt.** Before playing again, add 1 to `attempts` in
@@ -407,26 +382,6 @@ what the lost attempt taught you, exactly as in "Before you start".
 **Restart Chapter**, not Resume Chapter. Take a screenshot after each press on these
 screens. This is the one situation where choosing Suspend on the field menu is allowed: after a chapter loss, you may Suspend and Restart
 Chapter to play it again. Never rewind the game any other way.
-
-### When the attempt limit is reached
-
-The header above this runbook may set an **attempt limit**: the value of `attempts` in
-`run_state.json` at which this session stops playing the chapter. Long sessions get
-compacted, and a fresh session with good notes plays better than a crowded one. If the
-header sets no limit, there is none.
-
-When an attempt is lost and `attempts` has already reached the limit, do not play the
-chapter again in this session. Instead:
-
-1. Write what the lost attempts taught you into your chapter's Agent notes, as in "When the
-   chapter is lost". The next session starts with nothing else.
-2. Press through the game over and choose Restart Chapter, as above, so the game sits at the
-   chapter's start. **Do not add 1 to `attempts`**; the next session does that when it starts.
-3. Take a final screenshot.
-4. End with `PLAYTHROUGH_RESULT=RETRY` as the last line of your final message.
-
-Only a lost attempt ends a session this way. Never use `RETRY` while an attempt is still in
-progress, and never on a won chapter — that is `WON`.
 
 ### When you cannot make progress
 

@@ -73,3 +73,6 @@ overlay/chapter-override.txt
 
 # Playthrough screenshots (tens of thousands per run, not needed in the repo)
 playthroughs/*/screenshots/
+
+# Overlay observer output: derived from game memory every second, one file per playthrough
+overlay/.observer/

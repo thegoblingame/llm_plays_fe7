@@ -1,0 +1,138 @@
+{
+  "eliwood": [
+    {
+      "chapter": "In Search of Truth",
+      "recruits": ["Guy"]
+    },
+    {
+      "chapter": "False Friends",
+      "recruits": ["Erk", "Priscilla"]
+    },
+    {
+      "chapter": "Whereabouts Unknown",
+      "recruits": ["Raven", "Lucius"]
+    },
+    {
+      "chapter": "The Port of Badon",
+      "recruits": ["Canas"]
+    },
+    {
+      "chapter": "The Dread Isle",
+      "recruits": ["Fiora"]
+    },
+    {
+      "chapter": "Dragon's Gate",
+      "recruits": ["Legault"]
+    },
+    {
+      "chapter": "Kinship's Bond",
+      "recruits": ["Heath", "Rath"]
+    },
+    {
+      "chapter": "Living Legend",
+      "recruits": ["Hawkeye"]
+    },
+    {
+      "chapter": "Four-Fanged Offense",
+      "version": "linus",
+      "recruits": ["Geitz"]
+    },
+    {
+      "chapter": "Four-Fanged Offense",
+      "version": "lloyd",
+      "recruits": ["Wallace"]
+    },
+    {
+      "chapter": "Pale Flower of Darkness",
+      "recruits": ["Karel", "Harken"],
+      "only_one_of": ["Karel", "Harken"]
+    },
+    {
+      "chapter": "Battle before Dawn",
+      "recruits": ["Nino", "Jaffar"],
+      "late_joins": {
+        "Jaffar": "Night of Farewells or Cog of Destiny"
+      }
+    },
+    {
+      "chapter": "Cog of Destiny",
+      "recruits": ["Vaida"]
+    },
+    {
+      "chapter": "Victory or Death",
+      "recruits": ["Renault"]
+    }
+  ],
+  "hector": [
+    {
+      "chapter": "In Search of Truth",
+      "recruits": ["Guy"]
+    },
+    {
+      "chapter": "False Friends",
+      "recruits": ["Erk", "Priscilla"]
+    },
+    {
+      "chapter": "Whereabouts Unknown",
+      "recruits": ["Raven", "Lucius"]
+    },
+    {
+      "chapter": "The Port of Badon",
+      "recruits": ["Canas"]
+    },
+    {
+      "chapter": "The Dread Isle",
+      "recruits": ["Fiora"]
+    },
+    {
+      "chapter": "Dragon's Gate",
+      "recruits": ["Legault"]
+    },
+    {
+      "chapter": "Kinship's Bond",
+      "recruits": ["Heath", "Rath"]
+    },
+    {
+      "chapter": "Living Legend",
+      "recruits": ["Hawkeye"]
+    },
+    {
+      "chapter": "Four-Fanged Offense",
+      "version": "linus",
+      "recruits": ["Geitz"]
+    },
+    {
+      "chapter": "Four-Fanged Offense",
+      "version": "lloyd",
+      "recruits": ["Wallace"]
+    },
+    {
+      "chapter": "Crazed Beast",
+      "recruits": ["Farina"]
+    },
+    {
+      "chapter": "Pale Flower of Darkness",
+      "recruits": ["Karel", "Harken"],
+      "only_one_of": ["Karel", "Harken"]
+    },
+    {
+      "chapter": "Battle before Dawn",
+      "recruits": ["Nino", "Jaffar"],
+      "late_joins": {
+        "Jaffar": "Night of Farewells or Cog of Destiny"
+      }
+    },
+    {
+      "chapter": "Cog of Destiny",
+      "recruits": ["Vaida"]
+    },
+    {
+      "chapter": "Battle Preparations",
+      "recruits": ["Karla"]
+    },
+    {
+      "chapter": "Victory or Death",
+      "recruits": ["Renault"]
+    }
+  ]
+}

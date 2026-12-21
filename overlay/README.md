@@ -6,13 +6,37 @@ milk carton (`public/milk.png`) in the bottom corner listing the units the agent
 recruit; the right strip carries the roster with levels and HP. A gravestone (`public/rip.png`)
 sits bottom-middle over the game capture and lists the units that have died.
 
-**It only reads.** It tails files the run already writes and never touches the emulator, the
-MCP server, the agent or the game. It cannot break a run; if it crashes, OBS shows a
-transparent layer and the stream carries on.
+**The page only reads files.** `server.mjs` tails files and never touches the emulator, the MCP
+server, the agent or the game. It cannot break a run; if it crashes, OBS shows a transparent
+layer and the stream carries on.
+
+**One helper reads the game.** `observer.mjs` connects to the mGBA bridge and reads memory once a
+second: the chapter index, the mode, the phase and turn, and the player array, decoded by the same
+code as `fe7_state`. It writes the roster, the dead, the unrecruited and the chapter to
+`overlay/.observer/<playthrough folder>.json`, and the server prefers that file over everything
+else. It only reads memory (no presses, no writes, no save states), and the bridge takes several
+clients, so it runs beside the agent without disturbing it. It is what makes the overlay work in a
+vision run, where the agent makes no `fe7_*` calls, and it takes the dead and unrecruited lists
+away from the agent in tool runs too. The file is kept out of the playthrough folder on purpose:
+the agent reads that folder, and in a vision run it must not find a list of who it should have
+recruited.
+
+In **Lyn mode** (mode byte 1) the observer writes the roster and the chapter only. Lyn's-tale
+deaths do not carry into Eliwood or Hector mode and there is no recruit table for it, so the
+stone and the carton stay empty there, and nothing from Lyn's tale goes into the death order or
+the chapters the main story is judged by.
 
 ```
 node overlay/server.mjs
 ```
+
+The server starts the observer itself, relays its output with an `[observer]` prefix and
+restarts it 5 s after it dies; the observer follows the server out when the server stops,
+however it is stopped. `OVERLAY_OBSERVER=0` leaves it out, and a replay (`OVERLAY_RUNS_DIR`)
+never starts it. Only one observer runs at a time (it holds 127.0.0.1:8779 as a lock, `OBSERVER_LOCK_PORT`): one started by
+hand (`node overlay/observer.mjs`) makes the server's copy stand down, and the server checks
+again every 30 s, so one always takes over when the other stops. With mGBA closed it just
+retries; the page carries on either way.
 
 Then point an OBS **Browser Source** at `http://localhost:8777`. Set `OVERLAY_PORT` to move
 it. The same URL opens in a normal browser, which is the easy way to tune the CSS.
@@ -23,12 +47,14 @@ it. The same URL opens in a normal browser, which is the easy way to tune the CS
 
 | Panel | Source |
 |---|---|
-| Unrecruited units (on the milk carton), dead units (on the gravestone) | The `dead` and `unrecruited` lists of `run_state.json` at the top of the playthrough folder (`roster.json` for playthroughs from before 2026-09-30), names as strings. The agent appends to them at the end of every chapter (the runbook's "Ending the session" says how). Re-read every two seconds, so a hand edit shows up at once. Names resolve to portraits through `names.json`, falling back to `<name>.png`. Portraits only, no names. Two columns on the carton, two rows on the stone, both filled left to right in the order written, shrinking to fit like the roster does. |
+| Dead units (on the gravestone) | **With the observer:** every player unit whose state flag bit 2 (`0x04`) is set. The game keeps the dead in the array with that bit on and refills their HP between chapters, so `HP 0` alone would miss everyone who fell in an earlier chapter. Ordered as they fell (first seen first; on a new playthrough, seeded from `run_state.json`'s order). Read from the array, not tallied, so a lost attempt undoes itself: Restart Chapter reloads the array and the fallen are alive again. A change only lands once two reads in a row agree, so a read in the middle of a load cannot flash anyone onto the stone. |
+| Unrecruited units (on the milk carton) | **With the observer:** `overlay/recruits.json` (`OBSERVER_RECRUITS` for another file), hand-written: per mode (`eliwood`, `hector`), one entry per chapter with its in-game `chapter` title and the `recruits` who can be missed for good there; optional `version` (`linus`/`lloyd`, `kenneth`/`jerme`) for a recruit on one map only (none means both), `only_one_of` for a pair where getting one rules out the other (missing both counts once, as the first named), and `late_joins` naming the chapter(s) by which a recruit actually turns up (`"Night of Farewells or Cog of Destiny"` waits for the later). Titles must match a chapter and names must be in `names.json`; anything that does not is reported on the observer's console and left out. Once the game has moved past a chapter, each of its recruits with no unit of that character ID anywhere in the player array goes on the carton. Recomputed every poll, so a late join takes them off again. Only chapters the observer saw played, or that `run_state.json`'s `completed` names, are judged, so a gaiden or map version that never happened costs nothing; a `completed` heading that could be either map version (24, 27) is not used. The file sits in `overlay/`, outside the vision agent's working folder. |
+| Either list, without the observer | The `dead` and `unrecruited` lists of `run_state.json` at the top of the playthrough folder (`roster.json` for playthroughs from before 2026-09-30), names as strings. Agents no longer write them (the runbooks dropped that step once the observer existed), so this only matters for old playthroughs. Re-read every two seconds, so a hand edit shows up at once. Names resolve to portraits through `names.json`, falling back to `<name>.png`. Portraits only, no names. Two columns on the carton, two rows on the stone, both filled left to right in the order written, shrinking to fit like the roster does. |
 | Milk carton, gravestone | `public/milk.png` and `public/rip.png`, drawn as backgrounds. Sized by `--milk-width` and `--rip-width` in `overlay.css`; the `--milk-grid-*` and `--rip-grid-*` variables say where on each image the tiles sit. |
-| Chapter number and title | **No longer drawn.** The server still works it out (newest filename in `states/` of the newest playthrough folder, or `chapter-override.txt`) and ships it in `/state` as `chapter`, but nothing on the page reads it. |
-| Roster: name, level, HP | The `PLAYERS:` block of `fe7_state`, plus three narrower sources that keep the bars moving between full reads: the `wounded:` line and the `HP: player #N ... 15->10` deltas in `fe7_wait`, and `Self: HP 20/20` in an `fe7_act` result. |
-| Reason feed | The `reason` parameter of `fe7_act`, `fe7_end_turn` and `fe7_prep_select_units` (set/start), which all require it and refuse to press anything without it. Last 10, newest at the bottom. |
-| Commentary bubbles (in the reason feed) | The `commentary` parameter of `fe7_end_turn` — the agent's thoughts on the chapter. How often it is required and how long it may be are set in `mcp-mgba/src/fe7.ts` (`COMMENTARY_EVERY`, `COMMENTARY_MAX`); the tool is the source of truth, so no number is repeated here. The MCP server writes each accepted one as its own `{"kind":"commentary","turn":N,"text":…}` record right after the call's record; the overlay reads only those, never the params, so a refused call never reaches the stream. Drawn as a gold speech bubble tagged with the turn, sharing the feed's 10-line window. |
+| Status header (top of the right strip): `Chapter 28, Attempt 2` over `Hector Hard Mode` (`Prologue`, `Chapter 7x`, `Final Chapter`) | **Chapter**: the observer's reading of the game's chapter index while it is live, else the newest filename in `states/` of the playthrough folder; `chapter-override.txt` beats both. Main-story numbers follow the strategy templates (Hector-mode numbering). **Mode**: the observer (mode byte `0x0202BC13`), else `run_state.json`'s `mode`. **Difficulty**: the observer only (bit `0x40` of `0x0202BC0C`; RAM.md "Difficulty"), blank without it. **Attempt**: `run_state.json`'s `attempts`, shown only while its `current_chapter` names the chapter on screen, so the gap between the game loading the next chapter and the agent's handover does not show the old chapter's count; 0 is not shown. Any part that is unknown is left out, and the header hides when it has nothing. Two small lines in a panel of their own; the roster measures what is left of the column, so it shrinks its rows if it ever has to. |
+| Roster: name, level, HP | **With the observer live** (file written in the last 10 s): its reading of the player array, deployed and alive, once a second; the log is then ignored for the roster. If it stops, the roster falls back to the logs. **Otherwise:** the `PLAYERS:` block of `fe7_state`, plus three narrower sources that keep the bars moving between full reads: the `wounded:` line and the `HP: player #N ... 15->10` deltas in `fe7_wait`, and `Self: HP 20/20` in an `fe7_act` result. |
+| Reason feed | The `reason` parameter of `fe7_act`, `fe7_end_turn` and `fe7_prep_select_units` (set/start), which all require it and refuse to press anything without it. Last 10, newest at the bottom. **In a vision run** (no run log in the playthrough), the agent's own text between tool calls instead, tailed from the newest `sessions/sNN.jsonl` (each text block one line, cut at 280 characters; the final `PLAYTHROUGH_RESULT` message is skipped). Starting mid-session reads the last 8 MB of the transcript, since screenshots make up most of it. `OVERLAY_FEED=transcript` or `=log` forces one source. |
+| Commentary bubbles (in the reason feed) | The `commentary` parameter of `fe7_end_turn` — the agent's thoughts on the chapter. How often it is required and how long it may be are set in `mcp-mgba/src/fe7.ts` (`COMMENTARY_EVERY`, `COMMENTARY_MAX`); the tool is the source of truth, so no number is repeated here. The MCP server writes each accepted one as its own `{"kind":"commentary","turn":N,"text":…}` record right after the call's record; the overlay reads only those, never the params, so a refused call never reaches the stream. Drawn as a gold speech bubble tagged with the turn, sharing the feed's 10-line window. **In a vision run**, any message the agent starts with `COMMENTARY:` (at the start of a line, upper case; `BAREBONES_VISION_RUNBOOK.md` asks for one at the start of every player turn, and `playthroughs/turn_nudge.mjs` reminds the agent when a new player phase begins) becomes the same bubble, cut at 500 characters, with the turn taken from the observer; text before the marker in the same message stays an ordinary feed line, and lines read back from before the server started carry no turn. |
 
 Everything is read from the newest `runs/playthrough-*.jsonl` in that playthrough folder, which the MCP server appends
 to per call with `appendFile` — so each line hits disk the moment a tool returns. The server

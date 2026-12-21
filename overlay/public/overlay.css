@@ -6,7 +6,8 @@
  *
  * Left:  milk carton in the bottom corner, reasoning feed stacked above it.
  *        The carton's white panel carries the UNRECRUITED units, two columns.
- * Right: the roster, full height.
+ * Right: a small status header (chapter; mode, difficulty, attempt), then the
+ *        roster, which takes the rest of the height.
  * Centre: the gravestone, bottom-middle over the game capture. Its face
  *        carries the DEAD units, two rows.
  */
@@ -22,8 +23,11 @@
      the box is not blown up. The one knob for portrait size. */
   --portrait-size: 54px;
 
-  /* The two decorations. Each keeps its own aspect ratio; width is the knob.
-     milk.png is 261x562, rip.png is 882x221. */
+  /* The two decorations. overlay.js sets both widths (and each box's aspect ratio)
+     from the PNGs' own size when the page loads, so the knob is the image file:
+     resize it in an editor and refresh. These two values, and the aspect ratios in
+     .milk and .rip below, are only fallbacks for when a file cannot be read. The
+     stone is still capped to the gap between the strips (max-width in .rip). */
   --milk-width: 261px;
   --rip-width: 882px;
 
@@ -94,10 +98,46 @@ body {
   right: 0;
 }
 
-/* The roster is the only thing on the right, so it takes the whole height. */
+/* The roster takes the whole height left under the status header. */
 .column.right .roster {
   flex: 1;
   justify-content: flex-start;
+}
+
+/* Chapter, mode, difficulty and attempt, small, above the roster. It pulls the
+   roster up to a 10px gap instead of the column's full --gap; the roster measures
+   what is left, so it shrinks its rows if it ever has to. */
+.status {
+  flex: none;
+  margin-bottom: calc(10px - var(--gap));
+  padding: 7px 10px 8px;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 4px;
+  line-height: 1.3;
+}
+
+.status[hidden],
+.status > [hidden] {
+  display: none;
+}
+
+/* Both lines 24px. The first wraps when it is wider than the strip (the final
+   chapter, a gaiden with a two-digit attempt); overlay.js keeps "Attempt N" whole. */
+.status-chapter {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.status-chapter .nowrap {
+  white-space: nowrap;
+}
+
+.status-run {
+  font-size: 24px;
+  color: #fff;
+  letter-spacing: 0.01em;
 }
 
 /* The milk carton is fixed at the bottom of the left strip; the feed takes what
@@ -143,10 +183,11 @@ body {
 }
 
 /* Bottom-middle: centred in the gap between the two strips, over the game
-   capture, with the same bottom inset as the strips' padding. */
+   capture, flush with the bottom edge of the canvas so it covers as little of the
+   game as it can. */
 .rip {
   position: absolute;
-  bottom: var(--pad);
+  bottom: 0;
   left: 50%;
   transform: translateX(-50%);
   width: var(--rip-width);

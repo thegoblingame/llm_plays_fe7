@@ -105,6 +105,7 @@ confined to `0x81`–`0x8F` as the earlier Lyn-mode sample suggested.
 | `0x08` | `0x0202BC08` | u8 | **Turn counter** | Confirmed |
 | `0x0A` | `0x0202BC0A` | u8 | Cursor x, **lazily synced** — see Cursor section | Confirmed |
 | `0x0B` | `0x0202BC0B` | u8 | Cursor y, **lazily synced** — see Cursor section | Confirmed |
+| `0x0C` | `0x0202BC0C` | u8 | **Chapter state bits** — `0x40` **Hard mode**, `0x10` prep screen. See "Difficulty" | Confirmed (`0x40`, two saves) |
 | `0x13` | `0x0202BC13` | u8 | **Game mode** — 1 Lyn, 2 Eliwood, 3 Hector. See "Game mode" | Confirmed (2 of 3 values) |
 | `0x18` | `0x0202BC18` | char[] | Tactician name, ASCII, NUL-padded | Confirmed |
 
@@ -2945,6 +2946,33 @@ Same chapter, same value, every time; story order, rising values. It is the game
 index, NOT the on-screen chapter number (gaiden chapters take indices of their own, so the
 two drift apart, and the on-screen number differs by mode while the index does not). `fe7_prep_select_units status` prints it, and `required_units.json` is
 keyed by it.
+
+### Difficulty — `0x0202BC0C` bit 6 (`0x40`) — Confirmed (bit + deployment limit agree)
+
+`0x0202BC0C` is FE8's `PlaySt.chapterStateBits` (+0x14 there, less the same 8 timer bytes),
+and as in FE8 bit 6 is Hard mode. Found 2026-11-27 by loading seven saves and diffing
+`gPlaySt`, then settled by one more read:
+
+| Save | Where | `0x0202BC0C` |
+|---|---|---|
+| `hector_ch11_hardmode.ss2` (Grant: Hector **Hard**) | on the map, turn 1 | `40` |
+| `28_hector_normal_tool.ss2` (Hector **Normal**) | prep screen | `11` |
+| the same save, after Start → Merlinus Yes → map | on the map, turn 1 | `01` |
+| `30_hector_normal_tool.ss2`, `s11_ch20_dragons-gate.ss2`, `s16_ch32_victory-or-death.ss2` | prep screen | `11` |
+| `18_eliwood_normal_tool.ss2`, `28_eliwood_normal_tool.ss2` | on the map | `40` |
+
+So `0x10` is the prep screen (it drops when the chapter starts) and `0x40` is difficulty.
+
+**The last row is Hard mode, whatever the file names say** — checked 2026-11-27 against the
+game's own deployment limit, which does not go through this byte. Battle before Dawn (index
+`0x25`) fields 14 on Normal and 10 on Hard in both modes (`deployment_source.json`).
+`28_hector_normal_tool.ss2` (no `0x40`) fields 14. A practice run from
+`28_eliwood_normal_tool.ss2` (`0x41` on the map) fielded **10** — Eliwood, Hector, Marcus,
+Rebecca, Hawkeye, Oswin, Bartre, Matthew, Dart, Louise — with four healthy units (Pent, Lyn,
+Florina, Wil) left on the bench, which only a cap of 10 explains. So that save is Hard and
+misnamed, and `18_eliwood_normal_tool.ss2`, which carries the same bit, almost certainly is
+too (not checked independently). `overlay/observer.mjs` reads it
+for the stream overlay's status header.
 
 ### The Pick Units list is NOT the player array — CORRECTS "index == slot"
 

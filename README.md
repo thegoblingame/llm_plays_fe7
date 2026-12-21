@@ -65,6 +65,25 @@ on purpose; see below.
 
 ---
 
+## Running a vision playthrough
+
+From this repo in Bash, with the starting chapter loaded in mGBA:
+
+```bash
+playthroughs/run.sh --agent codex --runbook VISION_RUNBOOK.md 13 gpt-6.3-astra high
+```
+
+The last two arguments select the model and reasoning effort. Omitting `--agent` selects
+Claude Code. Use `PLAYTHROUGH_DIR=playthroughs/<folder>` and pass `-` in place of the
+chapter to continue an existing playthrough. Codex uses its CLI login and session-local
+MCP settings. The quota check and automatic turn commentary reminder are Claude-only.
+
+For another coding harness, pass `--agent ./path/to/executable-wrapper`. The wrapper receives
+the model and effort as arguments and the runbook prompt on stdin. It configures the supplied
+`FE7_MCP_CONFIG`, applies `FE7_ALLOWED_MCP_TOOLS` (space-separated, empty for all tools),
+and writes the final assistant message to `FE7_FINAL_MESSAGE`. The last line of that message
+controls the loop. See the header in `playthroughs/run.sh` for the transcript format.
+
 ## The tools
 
 Defined in `mcp-mgba/src/fe7.ts`. They take tile coordinates and slot numbers, and every one
