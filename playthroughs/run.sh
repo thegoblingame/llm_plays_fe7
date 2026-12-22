@@ -526,7 +526,12 @@ while :; do
   # Only the final message counts. Codex and wrappers save it separately from their event stream.
   result=""
   if [[ "$AGENT" == claude ]]; then
-    result=$(grep '"type":"result"' "$transcript" | tail -1 | grep -oE 'PLAYTHROUGH_RESULT=(WON|LOST|STUCK)' | tail -1 | cut -d= -f2)
+    # The result must be on a line of its own: a session that died wrote "I am not writing the
+    # PLAYTHROUGH_RESULT=WON line" and was counted as a win. Not necessarily the last line,
+    # because a signature may follow it.
+    result=$(grep '"type":"result"' "$transcript" | tail -1 |
+      "$PYTHON" -c 'import json,sys; sys.stdout.buffer.write((json.loads(sys.stdin.buffer.read()).get("result") or "").encode("utf-8"))' 2>/dev/null | tr -d '\r' |
+      sed -nE 's/^[[:space:]*`]*PLAYTHROUGH_RESULT=(WON|LOST|STUCK)[[:space:]*`]*$/\1/p' | tail -1)
   elif (( rc == 0 )) && [[ -f "$final_message" ]]; then
     result=$(awk 'NF {sub(/\r$/, ""); last=$0} END {print last}' "$final_message" |
       sed -nE 's/^[[:space:]]*PLAYTHROUGH_RESULT=(WON|LOST|STUCK)[[:space:]]*$/\1/p')

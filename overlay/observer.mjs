@@ -340,10 +340,11 @@ async function poll() {
     if (bridgeDown) console.log("bridge back");
     bridgeDown = false;
   } catch (e) {
-    if (!bridgeDown) console.warn(`bridge unreachable on port ${PORT} (${e.message}); retrying`);
+    if (!bridgeDown) console.warn(`bridge read failed on port ${PORT} (${e.message}); retrying`);
     bridgeDown = true;
-    client?.disconnect();
-    client = null;
+    // Keep the client: it reopens a dropped connection by itself on the next call. Reconnecting
+    // on every error leaked a socket inside mGBA each time (bridge.lua now releases them), and
+    // at about 1,000 of them mGBA segfaulted (2026-12-21, twice, 20 minutes into a run).
     return;
   }
   // Lyn's tale gets the roster and the chapter only. Its deaths do not carry into Eliwood
