@@ -72,6 +72,8 @@
 #   stop:   touch playthroughs/STOP    (takes effect between sessions; delete it to resume)
 #   lyn:    a run that started in Lyn mode stops by itself once Lyn's tale is done (Chapter 10,
 #           The Distant Plains, won). See lyn_tale_done below.
+#   end:    an Eliwood or Hector run stops by itself once the Final Chapter is won. See
+#           game_beaten below.
 #   env:    MAX_SESSIONS (default 45)  RETRY_WAIT seconds (default 900)  MAX_FAILS (default 6)
 #           RETRY_WAIT_MAX seconds (default 14400). The wait after a session with no result line
 #           doubles with each failure in a row (15m, 30m, 1h, 2h, 4h with the defaults), capped
@@ -421,6 +423,26 @@ print(s.get("mode", ""), 1 if done else 0)' "$STATE_JSON" 2>/dev/null) || return
   if [[ "$rs_ch10" == 1 ]]; then echo "run_state.json lists Chapter 10, The Distant Plains, as completed"; return 0; fi
 }
 
+# Eliwood's and Hector's stories end with the Final Chapter, and no chapter loads after it. On
+# 2026-12-23 fifteen sessions in a row started on a beaten game, each reported WON, and the loop
+# ran to MAX_SESSIONS. Prints the reason when run_state.json says the game is beaten (the Final
+# Chapter is in `completed`), nothing otherwise.
+game_beaten() {
+  "$PYTHON" -c '
+import json, sys
+s = json.load(open(sys.argv[1], encoding="utf-8-sig"))
+if any(str(c.get("chapter", "")).strip().lower().startswith("final chapter") for c in s.get("completed") or [] if isinstance(c, dict)):
+    print("run_state.json lists the Final Chapter as completed")' "$STATE_JSON" 2>/dev/null | tr -d '\r'
+}
+
+# Succeeds when run_state.json names the Final Chapter as the one being played.
+on_final_chapter() {
+  "$PYTHON" -c '
+import json, sys
+s = json.load(open(sys.argv[1], encoding="utf-8-sig"))
+sys.exit(0 if str(s.get("current_chapter", "")).strip().lower().startswith("final chapter") else 1)' "$STATE_JSON" 2>/dev/null
+}
+
 # Resolve a chapter argument to the exact "### ..." heading in the template. Prints the heading.
 # (The template's "## Lyn mode" / "## Hector mode" sections only split the chapter list by
 # number, so they say nothing about which mode the loaded save is in; read_game_mode does that.)
@@ -523,6 +545,11 @@ while :; do
     echo "Lyn's tale is complete: $lyn_why. Halting; start Eliwood or Hector mode by hand."
     break
   fi
+  beaten_why=$(game_beaten)
+  if [[ -n "$beaten_why" ]]; then
+    echo "The game is beaten: $beaten_why. Halting."
+    break
+  fi
   n=$((n + 1))
   if (( n > MAX_SESSIONS )); then echo "Reached MAX_SESSIONS=$MAX_SESSIONS; halting."; break; fi
 
@@ -545,6 +572,8 @@ while :; do
     "$END_GUARD" "${LOCK_FILE:+$(winpath "$LOCK_FILE")}" "$always_load" > "$cfg"
 
   attempts_before=$(read_attempts "$STATE_JSON")
+  final_before=0
+  if on_final_chapter; then final_before=1; fi
   echo "--- $(date '+%F %T') | $tag starting (model=${MODEL:-default} effort=$EFFORT attempts=${attempts_before:-?})"
   started=$SECONDS
   {
@@ -595,7 +624,9 @@ while :; do
 
   case "${result:-none}" in
     WON)
-      fails=0 ;;
+      fails=0
+      # Covers a session that won the Final Chapter without adding it to `completed`.
+      if (( final_before )); then echo "The game is beaten: $tag won the Final Chapter. Halting."; break; fi ;;
     LOST|STUCK)
       echo "Session $tag reported $result. Halting for the human. See $RUN/run_state.json, $RUN/CURRENT_RUN_STRATEGY.md and $transcript."
       break ;;
