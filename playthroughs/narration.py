@@ -7,7 +7,7 @@ Reads every sessions/sNN.jsonl (the stream-json transcripts run.sh writes), in s
 order, and prints each narration line the agent wrote (see "Narrate your decisions" in
 vision_runbook.md), tagged with its session. Ends with a per-session tally: narration
 lines, screenshots and press sequences, so you can see how often the agent explained itself
-relative to how much it looked and pressed.
+relative to how much it looked and pressed. A stream_commentary call counts as a COMMENTARY line.
 """
 
 import json
@@ -57,7 +57,12 @@ def read_session(path):
                 if kind == "tool_use" and block.get("id") not in seen_tools:
                     seen_tools.add(block.get("id"))
                     name = block.get("name", "")
-                    if name.endswith("mgba_screenshot"):
+                    if name.endswith("stream_commentary"):
+                        text = " ".join(str((block.get("input") or {}).get("text") or "").split())
+                        if text:
+                            counts["commentary"] += 1
+                            lines.append(f"COMMENTARY {text}")
+                    elif name.endswith("mgba_screenshot"):
                         counts["screenshot"] += 1
                     elif name.endswith("mgba_press_sequence"):
                         counts["press"] += 1

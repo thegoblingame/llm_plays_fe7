@@ -63,6 +63,7 @@ misc/
 playthroughs/*/states/
 playthroughs/*/sessions/*.mcp.json
 playthroughs/STOP
+playthroughs/.locks/
 archive/old_states/
 archive/action_test_states/*.ss
 
@@ -76,3 +77,9 @@ playthroughs/*/screenshots/
 
 # Overlay observer output: derived from game memory every second, one file per playthrough
 overlay/.observer/
+
+# Overlay speech: installed voices (overlay/tts/setup.sh) and generated audio
+overlay/tts/.venv/
+overlay/tts/models/
+overlay/tts/samples/
+overlay/.speech/

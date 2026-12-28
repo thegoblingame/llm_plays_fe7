@@ -25,6 +25,7 @@ import { existsSync } from "node:fs";
 import { basename, dirname, join, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawn } from "node:child_process";
+import { SPEECH_DIR, startSpeech } from "./speech.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = dirname(HERE); // llm_plays_fe7
@@ -77,6 +78,7 @@ const state = {
 
 let names = { byChar: {}, byClass: {}, bySlot: {} };
 let feedSeq = 0;
+let live = false; // true once whatever was already on disk at startup has been read
 let dirty = false;
 
 async function loadNames() {
@@ -210,6 +212,8 @@ function pushFeed(t, tool, text, kind = "reason", turn = null) {
   if (state.feed.slice(-3).some((f) => f.kind === kind && f.text === clean)) return;
   state.feed.push({ id: ++feedSeq, t, tool, text: clean, kind, turn });
   if (state.feed.length > FEED_MAX) state.feed.splice(0, state.feed.length - FEED_MAX);
+  // Only lines that arrive while the overlay is running are read aloud, never the backlog.
+  if (kind === "commentary" && live) speech.say(feedSeq, clean);
 }
 
 /** One line of the run log. Anything unrecognised is ignored on purpose. */
@@ -505,9 +509,11 @@ function narrationLine(text) {
 }
 
 /**
- * The vision runbook asks for a message starting `COMMENTARY:` at the start of every
- * player turn: the agent's thoughts on the chapter for viewers, as fe7_end_turn's
- * `commentary` was in tool runs. It is drawn the same way, as a gold bubble tagged with
+ * The vision runbook asks for a stream_commentary call at the start of every player turn:
+ * the agent's thoughts on the chapter for viewers, as fe7_end_turn's `commentary` was in
+ * tool runs. The tool does nothing itself; its `text` is read here, from the call in the
+ * transcript. Runs before 2026-12-28 wrote a message starting `COMMENTARY:` instead, which
+ * is still understood. Either is drawn as a gold bubble tagged with
  * the turn, which comes from the observer (the transcript has no turn of its own) and is
  * left off for lines read back from before the server started. Upper case only, at the
  * start of a line, so prose that merely mentions commentary is not caught. Any text
@@ -528,33 +534,62 @@ function currentTurn() {
   return Number.isFinite(t) && t > 0 ? t : null;
 }
 
+const COMMENTARY_TOOL_RE = /(?:^|__)stream_commentary$/;
+
+/** A stream_commentary call, from either harness, becomes a gold bubble. */
+function ingestCommentaryCall(id, args) {
+  if (transcript) transcript.commentaryTool = true;
+  if (typeof args?.text !== "string") return;
+  const key = (id || "") + "\u0000commentary\u0000" + args.text;
+  if (seenText.has(key)) return;
+  if (seenText.size > 5000) seenText.clear();
+  seenText.add(key);
+  const c = commentaryText(args.text);
+  if (!c) return;
+  pushFeed(new Date().toISOString(), "stream_commentary", c, "commentary", currentTurn());
+  dirty = true;
+}
+
 /**
- * Some models (Fable, as of 2026-12-09) write no visible text between actions at all: every
- * turn is a thinking block and a tool call. Their thinking blocks often carry a short
- * readable summary ("Lyn is alone on the plains for the prologue..."), so for a session that
- * has written no narration of its own, those summaries are the feed instead. The first
- * ordinary text line in a session switches this off for the rest of it, so a model that
- * narrates (Opus) never gets doubled lines. A COMMENTARY: message does not count as
- * narration here: it is a different thing, and it gets its own bubble either way.
- * Display only: nothing here goes back to the agent.
+ * On Fable 5.x and Opus 5.5 / 5.6, what the model writes between tool calls mostly comes back
+ * as a `thinking` block with a one- or two-sentence summary in it, not as a text block (the
+ * API calls these progress updates; its reasoning blocks arrive empty). They are notes for
+ * the person watching and do not repeat the text blocks, so every one is shown.
+ *
+ * In a session that has the stream_commentary tool they are ordinary feed lines. In one that
+ * does not, they are where its per-turn commentary ended up, about one a turn, so they are
+ * drawn as commentary. Display only: nothing here goes back to the agent.
  */
 function ingestThinking(msg, block) {
-  if (transcript?.narrates) return;
   const t = typeof block.thinking === "string" ? block.thinking.trim() : "";
   if (!t) return; // most blocks carry only a signature
   const key = (msg.id || "") + "\u0000thinking\u0000" + t;
   if (seenText.has(key)) return;
   if (seenText.size > 5000) seenText.clear();
   seenText.add(key);
-  const line = narrationLine(t);
-  if (line) {
-    pushFeed(new Date().toISOString(), "thinking", line);
-    dirty = true;
+  const now = new Date().toISOString();
+  if (transcript?.commentaryTool) {
+    const line = narrationLine(t);
+    if (line) pushFeed(now, "thinking", line);
+  } else {
+    const c = commentaryText(t);
+    if (c) pushFeed(now, "thinking", c, "commentary", currentTurn());
   }
+  dirty = true;
 }
 
 function ingestTranscript(rec) {
   let msg;
+  if (rec?.type === "system" && rec.subtype === "init") {
+    // The session's own tool list says whether it has the commentary tool. A session joined
+    // part-way through never shows this record; its first call to the tool settles it then.
+    if (transcript && rec.tools?.some?.((n) => COMMENTARY_TOOL_RE.test(n))) transcript.commentaryTool = true;
+    return;
+  }
+  if (rec?.type === "item.completed" && rec.item?.type === "mcp_tool_call") {
+    if (COMMENTARY_TOOL_RE.test(rec.item.tool)) ingestCommentaryCall(rec.item.id, rec.item.arguments);
+    return;
+  }
   if (rec?.type === "assistant") {
     msg = rec.message || {};
   } else if (rec?.type === "item.completed" && rec.item?.type === "agent_message") {
@@ -567,6 +602,10 @@ function ingestTranscript(rec) {
       ingestThinking(msg, block);
       continue;
     }
+    if (block?.type === "tool_use" && COMMENTARY_TOOL_RE.test(block.name)) {
+      ingestCommentaryCall(block.id, block.input);
+      continue;
+    }
     if (block?.type !== "text" || typeof block.text !== "string") continue;
     const key = (msg.id || "") + "\u0000" + block.text;
     if (seenText.has(key)) continue;
@@ -576,7 +615,6 @@ function ingestTranscript(rec) {
     const m = COMMENTARY_RE.exec(block.text);
     const line = narrationLine(m ? block.text.slice(0, m.index) : block.text);
     if (line) {
-      if (transcript) transcript.narrates = true; // this session narrates: no thinking lines from here on
       pushFeed(now, "narration", line);
       dirty = true;
     }
@@ -738,7 +776,17 @@ function broadcast() {
   }
 }
 
+/**
+ * Commentary read aloud (speech.mjs). Sent as its own `speak` event, not as part of the state,
+ * so a page that connects or reconnects never plays something that has already been said.
+ */
+const speech = startSpeech((clip) => {
+  for (const res of clients) res.write("event: speak\ndata: " + JSON.stringify(clip) + "\n\n");
+});
+process.on("exit", () => speech.stop());
+
 const MIME = {
+  ".wav": "audio/wav",
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -774,8 +822,9 @@ const server = createServer(async (req, res) => {
 
   // Everything else comes from public/. No traversal: resolve, then check the prefix.
   const rel = url.pathname === "/" ? "/index.html" : decodeURIComponent(url.pathname);
-  const file = join(PUBLIC_DIR, rel);
-  if (!file.startsWith(PUBLIC_DIR)) {
+  const root = rel.startsWith("/speech/") ? SPEECH_DIR : PUBLIC_DIR;
+  const file = join(root, root === SPEECH_DIR ? rel.slice("/speech".length) : rel);
+  if (!file.startsWith(root)) {
     res.writeHead(403).end("no");
     return;
   }
@@ -854,6 +903,7 @@ await loadNames();
 await rescan();
 await pump();
 await pumpTranscript();
+live = true;
 
 setInterval(() => {
   pump().catch(() => {});

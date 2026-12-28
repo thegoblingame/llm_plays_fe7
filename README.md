@@ -78,6 +78,10 @@ Claude Code. Use `PLAYTHROUGH_DIR=playthroughs/<folder>` and pass `-` in place o
 chapter to continue an existing playthrough. Codex uses its CLI login and session-local
 MCP settings. The quota check and automatic turn commentary reminder are Claude-only.
 
+Add `--end-guard` to a Lyn-mode run to stop the agent at the end of Chapter 10: once it chooses
+Seize, its button presses are cut off and the loop halts, so the "which tale next" and
+difficulty screens are left for you. Your own keyboard in mGBA keeps working.
+
 For another coding harness, pass `--agent ./path/to/executable-wrapper`. The wrapper receives
 the model and effort as arguments and the runbook prompt on stdin. It configures the supplied
 `FE7_MCP_CONFIG`, applies `FE7_ALLOWED_MCP_TOOLS` (space-separated, empty for all tools),

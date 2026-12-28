@@ -2,7 +2,7 @@
 # One fresh agent session per chapter, until the game is beaten, a session reports
 # LOST or STUCK, a STOP file appears, or MAX_SESSIONS is reached.
 #
-#   usage:  playthroughs/run.sh [--agent claude|codex|PATH] [--runbook PATH] [--template PATH] <chapter> [model] [effort]
+#   usage:  playthroughs/run.sh [--agent claude|codex|PATH] [--runbook PATH] [--template PATH] [--end-guard] <chapter> [model] [effort]
 #           e.g.  playthroughs/run.sh 13 fable medium
 #                 playthroughs/run.sh --runbook vision_runbook.md 13 fable medium
 #                 playthroughs/run.sh --runbook BAREBONES_VISION_RUNBOOK.md --template BAREBONES_STRATEGY_TEMPLATE.md 13 fable medium
@@ -33,8 +33,22 @@
 #           llm_plays_fe7's CLAUDE.md or project memory, or stumble on RAM.md and the tool docs.
 #           They still reach their playthrough folder by its absolute path. Claude also gets a
 #           PostToolUse hook on mgba_press_sequence (playthroughs/turn_nudge.mjs) that, once per
-#           player turn, reminds them to write their COMMENTARY: message for the stream. It
+#           player turn, reminds them to call stream_commentary. It
 #           reads the overlay observer's file, so it only fires while the overlay is running.
+#   commentary: a vision runbook that mentions stream_commentary also gets that tool, whichever
+#           the agent. It passes the agent's words to the stream overlay and does nothing else:
+#           no emulator call, nothing about the game in its reply. (Text written between tool
+#           calls is not enough: on Fable 5.x and Opus 5.5+ the API returns only a summary of
+#           it.) A vision runbook that does not mention it gets neither the tool nor the reminder.
+#   end guard: --end-guard (off by default, vision runs only) keeps the agent from pressing its
+#           way past the end of Lyn's tale and picking the next tale and difficulty for you. In
+#           Lyn's tale from Chapter 10 on, the MCP server looks at the screen before every press;
+#           the A that chooses Seize is the last one it sends. It then creates the lock file,
+#           playthroughs/.locks/<playthrough>.txt, and while that file exists the agent's presses
+#           go nowhere, in this session or a later one. This script sees the file, stops, and
+#           leaves the game to you. Your own keyboard in mGBA is never locked. Delete the file
+#           only to let an agent play on in the same playthrough with --end-guard. Harmless in
+#           Eliwood's and Hector's tales, where it never triggers. See mcp-mgba/src/guard.ts.
 #   lean:   a Claude vision session also runs with Claude Code's own overhead removed, which
 #           was about 30K tokens re-read on every request:
 #             - the runbook is the system prompt (--system-prompt-file) in place of Claude
@@ -102,7 +116,8 @@ winpath() { if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else pr
 RUNBOOK="$ROOT/PLAYTHROUGH_RUNBOOK.md"
 TEMPLATE="$ROOT/PLAYTHROUGH_STRATEGY_TEMPLATE.md"
 AGENT=claude
-USAGE="playthroughs/run.sh [--agent claude|codex|PATH] [--runbook PATH] [--template PATH] <chapter> [model] [effort]"
+END_GUARD=0
+USAGE="playthroughs/run.sh [--agent claude|codex|PATH] [--runbook PATH] [--template PATH] [--end-guard] <chapter> [model] [effort]"
 args=()
 while (( $# )); do
   case "$1" in
@@ -116,6 +131,7 @@ while (( $# )); do
     --template)   [[ $# -ge 2 ]] || { echo "ERROR: --template needs a path" >&2; exit 1; }
                   TEMPLATE="$2"; shift 2 ;;
     --template=*) TEMPLATE="${1#--template=}"; shift ;;
+    --end-guard) END_GUARD=1; shift ;;
     *)           args+=("$1"); shift ;;
   esac
 done
@@ -140,6 +156,14 @@ TEMPLATE="$(cd "$(dirname "$TEMPLATE")" && pwd)/$(basename "$TEMPLATE")"
 VISION=0
 case "$(basename "$RUNBOOK" | tr '[:upper:]' '[:lower:]')" in *vision*) VISION=1 ;; esac
 VISION_KEEP="mgba_screenshot mgba_press_sequence"
+# Does the runbook ask for stream commentary? (See "commentary:" in the header.) The MCP
+# server offers stream_commentary only when MGBA_STREAM_COMMENTARY is 1.
+COMMENTARY=0
+if (( VISION )) && grep -q 'stream_commentary' "$RUNBOOK"; then COMMENTARY=1; VISION_KEEP+=" stream_commentary"; fi
+export MGBA_STREAM_COMMENTARY="$COMMENTARY"
+# The guard watches mgba_press_sequence only. A tool run can seize through fe7_act, which it
+# would not see, so refuse rather than promise a protection that is not there.
+if (( END_GUARD && ! VISION )); then echo "ERROR: --end-guard works in vision runs only (fe7_act can seize without it noticing)." >&2; exit 1; fi
 # The auto-compact window for Claude sessions, in tokens (see "compact:" in the header).
 AUTOCOMPACT_WINDOW="${AUTOCOMPACT_WINDOW:-400000}"
 [[ "$AUTOCOMPACT_WINDOW" =~ ^[1-9][0-9]*$ ]] && (( AUTOCOMPACT_WINDOW >= 100000 )) || { echo "ERROR: AUTOCOMPACT_WINDOW must be a whole number of tokens, at least 100000, not '$AUTOCOMPACT_WINDOW'" >&2; exit 1; }
@@ -249,7 +273,7 @@ send({ jsonrpc: "2.0", id: 2, method: "tools/list" });
 ' "$(winpath "$MCP_SERVER")" 2>/dev/null | tr -d '\r'
 }
 
-# Vision runs: block every MCP tool but the two kept ones, and start sessions outside the repo.
+# Vision runs: block every MCP tool but the kept ones (VISION_KEEP), and start sessions outside the repo.
 # Fails closed: if the server's tools cannot be listed, or the kept ones are missing, stop here
 # rather than start a session that can see everything.
 DISALLOW_ARGS=()
@@ -267,13 +291,15 @@ if (( VISION )); then
     grep -qx "$keep" <<< "$all_tools" || { echo "ERROR: vision run, but the MCP server has no $keep tool." >&2; exit 1; }
   done
   if [[ "$AGENT" == claude ]]; then
-    blocked=$(grep -vxF -e mgba_screenshot -e mgba_press_sequence <<< "$all_tools" | sed 's/^/mcp__mgba__/' | paste -sd, -)
+    blocked=$(grep -vxF -f <(tr ' ' '\n' <<< "$VISION_KEEP") <<< "$all_tools" | sed 's/^/mcp__mgba__/' | paste -sd, -)
     if [[ -n "$blocked" ]]; then DISALLOW_ARGS=(--disallowedTools "$blocked"); fi
     LEAN=1
     LEAN_ARGS=(--system-prompt-file "$(winpath "$RUNBOOK")" --tools "$VISION_TOOLS" --disable-slash-commands)
     # Pass the commentary reminder as per-session settings.
     NUDGE_HOOK="$PT/turn_nudge.mjs"
-    if [[ -f "$NUDGE_HOOK" ]]; then
+    if (( ! COMMENTARY )); then
+      :
+    elif [[ -f "$NUDGE_HOOK" ]]; then
       SETTINGS_ARGS=(--settings "$(printf '{"hooks":{"PostToolUse":[{"matcher":"mcp__mgba__mgba_press_sequence","hooks":[{"type":"command","command":"node %s"}]}]}}' "$(winpath "$NUDGE_HOOK")")")
     else
       echo "warning: $NUDGE_HOOK not found; vision sessions get no commentary reminders." >&2
@@ -310,7 +336,7 @@ run_agent() {
       if [[ -n "$MODEL" ]]; then codex_args+=(--model "$MODEL"); fi
       if [[ "${OS:-}" == Windows_NT ]]; then codex_args+=(-c 'windows.sandbox="unelevated"'); fi
       if (( VISION )); then
-        codex_args+=(-c 'mcp_servers.mgba.enabled_tools=["mgba_screenshot","mgba_press_sequence"]'
+        codex_args+=(-c "mcp_servers.mgba.enabled_tools=[\"${VISION_KEEP// /\",\"}\"]"
                     -c project_doc_max_bytes=0 -c 'web_search="disabled"')
       fi
       # The config values already contain native paths. Keep Git Bash from rewriting them.
@@ -326,6 +352,9 @@ run_agent() {
         -c "mcp_servers.mgba.env.FE7_RUN_LOG=\"$(winpath "$runlog")\"" \
         -c "mcp_servers.mgba.env.MGBA_SCREENSHOT_DIR=\"$(winpath "$RUN/screenshots")\"" \
         -c "mcp_servers.mgba.env.MGBA_SCREENSHOT_PREFIX=\"${tag}_\"" \
+        -c "mcp_servers.mgba.env.MGBA_STREAM_COMMENTARY=\"$COMMENTARY\"" \
+        -c "mcp_servers.mgba.env.MGBA_END_GUARD=\"$END_GUARD\"" \
+        -c "mcp_servers.mgba.env.MGBA_INPUT_LOCK_FILE=\"${LOCK_FILE:+$(winpath "$LOCK_FILE")}\"" \
         -c 'mcp_servers.mgba.env_vars=["MGBA_PORT","MGBA_HOST","FE7_KNOWLEDGE_DIR","FE7_REQUIRED_UNITS"]' \
         "${codex_args[@]+"${codex_args[@]}"}" -
       ;;
@@ -417,6 +446,16 @@ else
   RUN="$PT/$(date +%F_%H-%M)"
 fi
 mkdir -p "$RUN/states" "$RUN/sessions" "$RUN/screenshots" "$RUN/runs"
+# The end guard's lock (see "end guard:" in the header). One per playthrough, and outside the
+# playthrough folder, which the agent may write to. Empty when the guard is off.
+LOCK_FILE=""
+if (( END_GUARD )); then mkdir -p "$PT/.locks"; LOCK_FILE="$PT/.locks/$(basename "$RUN").txt"; fi
+# If the lock is closed, say so and succeed.
+input_locked() {
+  [[ -n "$LOCK_FILE" && -f "$LOCK_FILE" ]] || return 1
+  echo "End guard: the agent's controls are locked. $(tr -d '\r' < "$LOCK_FILE" | head -1)"
+  echo "The game is yours: play on in mGBA with your own keyboard. Lock file: $(winpath "$LOCK_FILE")"
+}
 # The run's strategy file: a fresh copy of the template for a new playthrough, left alone when continuing one.
 if [[ -f "$RUN/CURRENT_RUN_STRATEGY.md" ]]; then
   echo "note: $RUN/CURRENT_RUN_STRATEGY.md already exists; keeping it (template not copied)."
@@ -466,6 +505,7 @@ fi
 if (( VISION )); then
   echo "--- vision run: mGBA tool allowlist is $VISION_KEEP; sessions start in $SESSION_CWD"
 fi
+if (( END_GUARD )); then echo "--- end guard: on; the agent's controls lock once it seizes in Chapter 10 of Lyn's tale"; fi
 
 # Continue numbering from the last session on disk, so a restarted loop does not reuse tags.
 n=$(ls "$RUN/sessions" 2>/dev/null | grep -oE '^s[0-9]+' | sed 's/^s//' | sort -n | tail -1)
@@ -477,6 +517,7 @@ tot_in=0 tot_cw=0 tot_cr=0 tot_out=0 tot_cost=0
 
 while :; do
   if [[ -f "$PT/STOP" ]]; then echo "STOP file present; halting."; break; fi
+  if input_locked; then break; fi
   lyn_why=$(lyn_tale_done)
   if [[ -n "$lyn_why" ]]; then
     echo "Lyn's tale is complete: $lyn_why. Halting; start Eliwood or Hector mode by hand."
@@ -499,8 +540,9 @@ while :; do
   if (( LEAN )); then always_load=',"alwaysLoad":true'; fi
   # MGBA_SCREENSHOT_DIR / _PREFIX: where the server saves a screenshot the agent gave no path
   # for, and what its file name starts with. The agent then never has to type the folder.
-  printf '{"mcpServers":{"mgba":{"type":"stdio","command":"node","args":["%s"],"env":{"FE7_RUN_LOG":"%s","MGBA_SCREENSHOT_DIR":"%s","MGBA_SCREENSHOT_PREFIX":"%s_"}%s}}}\n' \
-    "$(winpath "$MCP_SERVER")" "$(winpath "$runlog")" "$(winpath "$RUN/screenshots")" "$tag" "$always_load" > "$cfg"
+  printf '{"mcpServers":{"mgba":{"type":"stdio","command":"node","args":["%s"],"env":{"FE7_RUN_LOG":"%s","MGBA_SCREENSHOT_DIR":"%s","MGBA_SCREENSHOT_PREFIX":"%s_","MGBA_STREAM_COMMENTARY":"%s","MGBA_END_GUARD":"%s","MGBA_INPUT_LOCK_FILE":"%s"}%s}}}\n' \
+    "$(winpath "$MCP_SERVER")" "$(winpath "$runlog")" "$(winpath "$RUN/screenshots")" "$tag" "$COMMENTARY" \
+    "$END_GUARD" "${LOCK_FILE:+$(winpath "$LOCK_FILE")}" "$always_load" > "$cfg"
 
   attempts_before=$(read_attempts "$STATE_JSON")
   echo "--- $(date '+%F %T') | $tag starting (model=${MODEL:-default} effort=$EFFORT attempts=${attempts_before:-?})"
@@ -547,6 +589,9 @@ while :; do
     "$tot_in" "$tot_cw" "$tot_cr" "$tot_out" "$tot_cost"
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$(date '+%F %T')" "$tag" "${result:-none}" \
     "$u_in" "$u_cw" "$u_cr" "$u_out" "$u_think" "$u_cost" "$u_turns" "$u_secs" >> "$USAGE_TSV"
+
+  # Whatever the session reported, a closed lock means the agent is done here: do not wait and retry.
+  if input_locked; then break; fi
 
   case "${result:-none}" in
     WON)

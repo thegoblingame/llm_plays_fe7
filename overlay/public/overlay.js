@@ -298,8 +298,41 @@ function render(state) {
   renderTiles(el.dead, state.dead, "rows");
 }
 
+// ------------------------------------------------------------ speech
+
+/*
+ * Commentary read aloud, one clip at a time. Only the copy of this page inside OBS plays it
+ * (OBS defines window.obsstudio), so a preview tab does not talk over the stream. ?speak
+ * makes any browser play it, after one click on the page; ?mute silences OBS's copy.
+ */
+const speaks = !location.search.includes("mute") && (Boolean(window.obsstudio) || location.search.includes("speak"));
+const clips = [];
+const player = new Audio();
+let playing = false;
+
+function playNext() {
+  if (playing || !clips.length) return;
+  playing = true;
+  player.src = clips.shift();
+  player.play().catch((err) => {
+    if (err.name === "NotAllowedError") console.warn("click the page once to allow sound");
+    clipDone(); // a clip that will not play must not hold up the ones after it
+  });
+}
+function clipDone() {
+  playing = false;
+  playNext();
+}
+player.addEventListener("ended", clipDone);
+
 function connect() {
   const src = new EventSource("/events");
+  src.addEventListener("speak", (e) => {
+    if (!speaks) return;
+    clips.push(JSON.parse(e.data).url);
+    if (clips.length > 2) clips.shift(); // fell behind: skip to the recent ones
+    playNext();
+  });
   src.addEventListener("message", (e) => {
     try {
       render(JSON.parse(e.data));

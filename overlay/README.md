@@ -54,7 +54,7 @@ it. The same URL opens in a normal browser, which is the easy way to tune the CS
 | Status header (top of the right strip): `Chapter 28, Attempt 2` over `Hector Hard Mode` (`Prologue`, `Chapter 7x`, `Final Chapter`) | **Chapter**: the observer's reading of the game's chapter index while it is live, else the newest filename in `states/` of the playthrough folder; `chapter-override.txt` beats both. Main-story numbers follow the strategy templates (Hector-mode numbering). **Mode**: the observer (mode byte `0x0202BC13`), else `run_state.json`'s `mode`. **Difficulty**: the observer only (bit `0x40` of `0x0202BC0C`; RAM.md "Difficulty"), blank without it. **Attempt**: `run_state.json`'s `attempts`, shown only while its `current_chapter` names the chapter on screen, so the gap between the game loading the next chapter and the agent's handover does not show the old chapter's count; 0 is not shown. Any part that is unknown is left out, and the header hides when it has nothing. Two small lines in a panel of their own; the roster measures what is left of the column, so it shrinks its rows if it ever has to. |
 | Roster: name, level, HP | **With the observer live** (file written in the last 10 s): its reading of the player array, deployed and alive, once a second; the log is then ignored for the roster. If it stops, the roster falls back to the logs. **Otherwise:** the `PLAYERS:` block of `fe7_state`, plus three narrower sources that keep the bars moving between full reads: the `wounded:` line and the `HP: player #N ... 15->10` deltas in `fe7_wait`, and `Self: HP 20/20` in an `fe7_act` result. |
 | Reason feed | The `reason` parameter of `fe7_act`, `fe7_end_turn` and `fe7_prep_select_units` (set/start), which all require it and refuse to press anything without it. Last 10, newest at the bottom. **In a vision run** (no run log in the playthrough), the agent's own text between tool calls instead, tailed from the newest `sessions/sNN.jsonl` (each text block one line, cut at 280 characters; the final `PLAYTHROUGH_RESULT` message is skipped). Starting mid-session reads the last 8 MB of the transcript, since screenshots make up most of it. `OVERLAY_FEED=transcript` or `=log` forces one source. |
-| Commentary bubbles (in the reason feed) | The `commentary` parameter of `fe7_end_turn` — the agent's thoughts on the chapter. How often it is required and how long it may be are set in `mcp-mgba/src/fe7.ts` (`COMMENTARY_EVERY`, `COMMENTARY_MAX`); the tool is the source of truth, so no number is repeated here. The MCP server writes each accepted one as its own `{"kind":"commentary","turn":N,"text":…}` record right after the call's record; the overlay reads only those, never the params, so a refused call never reaches the stream. Drawn as a gold speech bubble tagged with the turn, sharing the feed's 10-line window. **In a vision run**, any message the agent starts with `COMMENTARY:` (at the start of a line, upper case; `BAREBONES_VISION_RUNBOOK.md` asks for one at the start of every player turn, and `playthroughs/turn_nudge.mjs` reminds the agent when a new player phase begins) becomes the same bubble, cut at 500 characters, with the turn taken from the observer; text before the marker in the same message stays an ordinary feed line, and lines read back from before the server started carry no turn. |
+| Commentary bubbles (in the reason feed) | The `commentary` parameter of `fe7_end_turn` — the agent's thoughts on the chapter. How often it is required and how long it may be are set in `mcp-mgba/src/fe7.ts` (`COMMENTARY_EVERY`, `COMMENTARY_MAX`); the tool is the source of truth, so no number is repeated here. The MCP server writes each accepted one as its own `{"kind":"commentary","turn":N,"text":…}` record right after the call's record; the overlay reads only those, never the params, so a refused call never reaches the stream. Drawn as a gold speech bubble tagged with the turn, sharing the feed's 10-line window. **In a vision run**, the `text` of each `stream_commentary` call becomes the same bubble. `BAREBONES_VISION_RUNBOOK.md` asks for one at the start of every player turn, and `playthroughs/turn_nudge.mjs` reminds the agent when a new player phase begins; the tool itself does nothing (`mcp-mgba/src/commentary.ts`), and the server reads the call from the session transcript. A tool rather than plain text because Fable 5.x and Opus 5.5+ return text written between tool calls as a summary inside a `thinking` block. In a session without the tool those summaries are drawn as commentary; in one with it they are ordinary feed lines. The older form, a message starting `COMMENTARY:` (at the start of a line, upper case), still works. Bubbles are cut at 500 characters, with the turn taken from the observer; text before the marker in the same message stays an ordinary feed line, and lines read back from before the server started carry no turn. |
 
 Everything is read from the newest `runs/playthrough-*.jsonl` in that playthrough folder, which the MCP server appends
 to per call with `appendFile` — so each line hits disk the moment a tool returns. The server
@@ -63,6 +63,28 @@ chapter when `run.sh` starts a new session.
 
 Starting the overlay mid-chapter is fine: it replays the current log from the top, so the
 panels come up populated rather than blank.
+
+---
+
+## Speech
+
+Each new commentary bubble is read aloud by a free voice running on this PC. `speech.mjs` keeps
+`tts/speak.py` running, which writes a WAV into `overlay/.speech/`; the page is told about it and
+plays it. The bubble shows at once and the voice follows a few seconds later. Only commentary is
+read, not the other feed lines, and nothing from before the server started.
+
+- **Install:** `bash overlay/tts/setup.sh` (about 700 MB, git-ignored). Without it the overlay
+  works as before, silently. `OVERLAY_TTS=0` turns speech off.
+- **Change the voice:** edit `tts/voice.txt`. It is re-read for every line, so no restart.
+  `kokoro:am_michael`, `kokoro:af_heart`, `kokoro:bm_george`, … or `piper:en_US-ryan-high`; other
+  Piper voices go in `tts/models/`. To try one:
+  `overlay/tts/.venv/Scripts/python overlay/tts/speak.py "Some text" out.wav kokoro:af_heart`
+- **Fix a mispronounced name:** respell it in `tts/say_as.json`. Shorthand such as `Lv6`, `28/28`
+  and `Ch.17` is expanded in `tts/speak.py`.
+- **OBS:** tick "Control audio via OBS" on the Browser Source to get a volume slider in the mixer.
+- **In a normal browser** the page is silent, so a preview tab does not double the stream's
+  audio. Open `http://localhost:8777/?speak` and click the page once to hear it. `?mute` silences
+  a copy inside OBS.
 
 ---
 

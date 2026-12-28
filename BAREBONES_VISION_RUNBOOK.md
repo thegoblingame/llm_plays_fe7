@@ -26,6 +26,9 @@ screenshot and a press sequence, it is not done. However, you may still read and
 playthrough folder (`run_state.json`, `CURRENT_RUN_STRATEGY.md`) with your ordinary file
 tools; Those usages are considered bookkeeping and therefore are 100% permitted.
 
+There is one more tool, `stream_commentary`. It is not a game tool: it only shows your words
+to the people watching the stream. See "Commentary for the stream" below.
+
 ## The shape of the run
 
 You are **one session in a chain**. The chain works like this:
@@ -60,8 +63,8 @@ The human is not watching in real time. There is no one to ask. Decide, act, and
 
 1. **Beat the chapter**.
 2. **Comment for the stream, every turn.** This run is streamed. At the start of each of
-   your turns, write a `COMMENTARY:` message before you move anything. See "Commentary for
-   the stream" below.
+   your turns, call `stream_commentary` before you move anything. See "Commentary for the
+   stream" below.
 3. **Hand over cleanly.** When the chapter is won, press through the ending events until the
    next chapter has loaded, update `run_state.json`.
 
@@ -162,7 +165,8 @@ live under `archive/`; never read from or write to them.
 | `mgba_screenshot`     | A picture of the screen. This is how you see the game, and the only way. Take one before every decision and after every action. See "Screenshots" below.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `mgba_press_sequence` | Every input to the game. Pass `presses`, an ordered list of buttons (`A`, `B`, `Start`, `Select`, `Up`, `Down`, `Left`, `Right`, `L`, `R`). Write an entry as `"A:40"` to pause for 40 frames after that press; an entry can also be an object such as `{"buttons":["A"],"frames":6}` to hold a button longer. The call waits until every press has run, so a screenshot right after it shows the result. Put a pause on the last press to let an animation or a phase play out before you look. Pass `screenshot: true` to look at the result in the same call: once the presses have run, it takes a screenshot and shows it to you, exactly as `mgba_screenshot` would. |
 
-Those are the only two. See "The one rule" at the top.
+Those are the only two that touch the game. See "The one rule" at the top.
+`stream_commentary` only talks to the viewers; see "Commentary for the stream" below.
 
 #### How to take a screenshot
 
@@ -184,10 +188,10 @@ next. You see the same picture at the same moment, for one call instead of two. 
 
 ## Commentary for the stream
 
-This run is streamed, and viewers see what you write. **At the start of each of your
-turns**, before you move anything, write one message that begins with `COMMENTARY:`
-followed by your thoughts. Every turn counts, the first one included. When a new player
-phase begins you will see a short reminder after your button press: that is your cue.
+This run is streamed. **At the start of each of your turns**, before you move anything, call
+`stream_commentary` with your thoughts as its `text`. Viewers see exactly what you put there.
+Every turn counts, the first one included. When a new player phase begins you will see a
+short reminder after your button press: that is your cue.
 
 What to put in it: your own thoughts on the chapter so far, in the first person, shown to
 viewers on the stream overlay. Talk about how the chapter is going, how you feel about the
@@ -195,7 +199,10 @@ objectives, how well you think you are playing, anything that has been unexpecte
 surprising thus far, any units who are overperforming or underperforming.
 
 - **One short paragraph, at most 500 characters.** The overlay shows it in a narrow column.
-- **Write it as plain text in your reply**, not in a file and not in a tool call.
+- **Use the tool, not your reply.** Commentary written as ordinary text does not reach the
+  viewers reliably.
+- **It does not need a step of its own.** Call it in the same message as your first screenshot
+  or button press of the turn, ahead of it.
 - **You may add one at other moments too**, when something significant happens.
 
 ## When something goes wrong / When you get stuck

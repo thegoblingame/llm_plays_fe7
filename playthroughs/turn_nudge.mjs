@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * PostToolUse hook for vision sessions: once per player turn, reminds the agent to write
- * its COMMENTARY: message for the stream.
+ * PostToolUse hook for vision sessions: once per player turn, reminds the agent to call
+ * stream_commentary, the tool that puts its thoughts on the stream overlay.
  *
- * run.sh installs it (vision runs only) on mcp__mgba__mgba_press_sequence. After each press
+ * run.sh installs it (vision runs whose runbook asks for stream_commentary) on mcp__mgba__mgba_press_sequence. After each press
  * it reads the overlay observer's file (overlay/.observer/<playthrough>.json, written from
  * game memory once a second). The first time it sees a player phase whose chapter/turn it
  * has not reminded about yet, it adds one line to the model's context. Every other time it
@@ -28,8 +28,8 @@ const FRESH_MS = 15000; // the observer writes every second; older means it is n
 const PLAYER_PHASE = 0x00;
 
 const MESSAGE =
-  "A new player phase has begun. Before you move anything this turn, write your " +
-  "COMMENTARY: message for the stream (see \"Commentary for the stream\" in the runbook).";
+  "A new player phase has begun. Before you move anything this turn, call " +
+  "stream_commentary (see \"Commentary for the stream\" in the runbook).";
 
 function main() {
   if (!OBSERVER_FILE || !STATE_FILE) return;
