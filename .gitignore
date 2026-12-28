@@ -83,3 +83,6 @@ overlay/tts/.venv/
 overlay/tts/models/
 overlay/tts/samples/
 overlay/.speech/
+
+# Session transcripts: large, and they can contain private details. Older ones are still tracked.
+playthroughs/*/sessions/
