@@ -1,9 +1,10 @@
 {
   "model": "fable",
   "effort": "high",
+  "agent": "claude",
   "mode": "eliwood",
-  "current_chapter": "Chapter 29 — Cog of Destiny",
-  "attempts": 1,
+  "current_chapter": "Eliwood's Tale complete",
+  "attempts": 0,
   "completed": [
     {
       "chapter": "Chapter 11 — Another Journey",
@@ -94,6 +95,36 @@
       "chapter": "Chapter 28 — Battle before Dawn",
       "attempts": 3,
       "session": "s18"
+    },
+    {
+      "chapter": "Chapter 29 — Cog of Destiny",
+      "attempts": 4,
+      "session": "s24"
+    },
+    {
+      "chapter": "Chapter 30 — The Berserker",
+      "attempts": 2,
+      "session": "s26"
+    },
+    {
+      "chapter": "Chapter 31 — Sands of Time",
+      "attempts": 2,
+      "session": "s27"
+    },
+    {
+      "chapter": "Chapter 31x — Battle Preparations (gaiden)",
+      "attempts": 1,
+      "session": "s28"
+    },
+    {
+      "chapter": "Chapter 32 — Victory or Death",
+      "attempts": 1,
+      "session": "s29"
+    },
+    {
+      "chapter": "Final Chapter — Light (two parts)",
+      "attempts": 1,
+      "session": "s30"
     }
   ]
 }
