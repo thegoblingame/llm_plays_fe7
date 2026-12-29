@@ -1,15 +1,60 @@
 {
-  "model": "claude-opus-5-6",
+  "model": "gpt-6.3-astra",
   "effort": "high",
-  "agent": "claude",
+  "agent": "codex",
   "mode": "eliwood",
-  "current_chapter": "Chapter 19 — The Dread Isle",
+  "current_chapter": "Chapter 28 — Battle before Dawn",
   "attempts": 1,
   "completed": [
     {
       "chapter": "Chapter 18 — Pirate Ship",
       "attempts": 1,
       "session": "s01"
+    },
+    {
+      "chapter": "Chapter 19 — The Dread Isle",
+      "attempts": 3,
+      "session": "s03"
+    },
+    {
+      "chapter": "Chapter 19x — Imprisoner of Magic (gaiden)",
+      "attempts": 1,
+      "session": "s04"
+    },
+    {
+      "chapter": "Chapter 20 — Dragon's Gate",
+      "attempts": 1,
+      "session": "s05"
+    },
+    {
+      "chapter": "Chapter 21 — New Resolve",
+      "attempts": 2,
+      "session": "s09"
+    },
+    {
+      "chapter": "Chapter 22 — Kinship's Bond",
+      "attempts": 2,
+      "session": "s14"
+    },
+    {
+      "chapter": "Chapter 23 — Living Legend",
+      "attempts": 1,
+      "session": "s15"
+    },
+    {
+      "chapter": "Chapter 24 — Four-Fanged Offense (24a Linus version / 24b Lloyd version)",
+      "attempts": 1,
+      "session": "s16"
+    },
+    {
+      "chapter": "Chapter 26 — Unfulfilled Heart",
+      "attempts": 1,
+      "session": "s19"
+    },
+    {
+      "chapter": "Chapter 27 — Pale Flower of Darkness",
+      "attempts": 1,
+      "session": "s24"
     }
   ]
 }

@@ -302,11 +302,22 @@ _(none yet)_
 - Before starting: use Pick Units to see the full roster (a healer would help a lot), then Trade to hand out the 2 Hand axes, the Steel lance, a Javelin for Oswin and the vulneraries.
 - Then use Check Map to look at the terrain and at Uhai's weapon before pressing Start.
 
+- s03 resumed attempt 1 on turn 7. Hector died on turn 12. Uhai is in the bottom row forest about 10 squares east of Eliwood's starting column. Longbow, Steel Sword, Short Bow, drops Orion's Bolt. Speed 12, Str 13, Def 12. He switches to sword and doubles Hector for lethal damage. Use Marcus and promoted General Oswin. Restart Chapter top slot loads preparations after skipping events (avoid extra Start) with animations off. Marcus has Javelin (16), Iron Blade and full Vulnerary. Serra has Heal. Lyn has Blue Gem. Pirates approach from north and west, nomads from south.
+
+- Attempt 2 lost Rebecca turn 3 to two cavaliers from SE so restarted. Attempt 3 deployed Eliwood, Hector, Marcus, Oswin, Kent plus automatic Dart and Merlinus. Traded Kent's javelin for Oswin's Hand Axe. Hold camp in woods with everyone except Marcus and Oswin, who both equip Javelin and head south to bottom edge then east.
+
+**Won on attempt 3, s03.** All blue fighters survived. Green NPC Fiora died to a nomad before recruitment (Florina benched). Merlinus retreated when his tent fell. Kent rescued Dart at 4 HP. Hector held camp with Wolf Beil. Eliwood held a forest against pirates. Marcus fought through the south and cut Uhai to 7 HP with the Iron Blade. Uhai fled northwest toward the bridge. Marcus used a Torch to find him. Oswin came south and finished him with a 57% Javelin throw. Accepted side quest and saved in top slot.
+
 ### Chapter 19x — Imprisoner of Magic (gaiden)
 
 **Agent notes:**
 
-_(none yet)_
+- In-game Ch. 18x, title s03_0432.png. Stopped at Preparations, Seize gate. Check deployment and supplies before starting. Bring Eliwood to the gate.
+- Marcus Lv6, 35 HP, 17 Str, 12 Def, 9 Res. Javelin broke. Has Iron Blade, Flux (cannot use), Vulnerary (1), Torch. Give him a fresh lance, ideally a Javelin from Sain or Oswin. Oswin has Steel Lance, Iron Lance, Horseslayer, Javelin and likely the dropped Orion's Bolt (verify). Kent has Iron Sword and cannot use the Hand Axe. Hector has Wolf Beil, Iron Axe, Hand Axe and Vulnerary. Eliwood still has Rapier and a partly used Vulnerary.
+- Serra has two Heal staves. Lyn has Blue Gem to sell. Check map for enemy staff and long-range magic users. Use Marcus against magic and keep Oswin away from it.
+- Animations off. Allow 45-55 frames for a long move before menu inputs, 200-320 for map combat, longer for levels. Cursor stays on destination after acting. L cycles ready units including Merlinus. Soft reset with simultaneous A+B+Select+Start if needed, Restart Chapter top slot only.
+
+**Won on attempt 1, s04, turn 8.** Eliwood, Hector, Marcus, Oswin and Merlinus all survived. Lost the southeast village. Marcus used Sain's Javelin to clear the mages, held the fort, then killed Aion with the Iron Lance while Kishuna blocked magic. Eliwood seized. Saved top slot.
 
 ### Chapter 19xx — A Glimpse in Time (gaiden, Hector mode only)
 
@@ -318,25 +329,82 @@ _(none yet)_
 
 **Agent notes:**
 
-_(none yet)_
+In-game Ch. 19, title s04_0141.png. Stopped at Preparations. Seize throne. Bring Matthew with lockpick for doors and chests. Look for enemy thief Legault to recruit with Eliwood or Lyn. Watch for Darin's effective weapons.
+
+Marcus now has 36 HP, Iron Lance, Iron Sword, Iron Blade, Javelin (5) and full Vulnerary. Sain needs weapons before deployment as Marcus took all three. Oswin has Steel Lance, Javelin (14), Iron Lance (14), Horseslayer and Orion's Bolt. Hector Lv10 has Hand Axe (15), Iron Axe (30), Wolf Beil (4), Vulnerary (2), Torch. Eliwood has Iron Sword, Rapier (7), Vulnerary (1). Sent Fire and Swordreaver to Merlinus. Rebecca has only one Vulnerary use. Check deployment since the game fills empty slots automatically.
+
+**Won on attempt 1, s05, turn 17.** All seven deployed fighters survived and Eliwood recruited Legault as he passed the throne room entrance. Merlinus retreated when his tent fell. Took the western corridor. Oswin held the rear with Horseslayer against cavalry. Serra saved Hector and Eliwood from single-digit HP. Lyn killed Cameron with Mani Katti. Marcus finished Darin with an Iron Lance critical. Saved top slot.
 
 ### Chapter 21 — New Resolve
 
 **Agent notes:**
 
-_(none yet)_
+In-game Ch. 20 New Resolve, confirmed on save screen s05_0187.png. Missed the title card during transition. Stopped at Preparations s05_0191.png, Defeat Oleg. Check visibility and bring torches and a thief if foggy. Check deployment as the game autofills.
+
+Marcus Lv9, 38 HP, 18 Str, 12 Def, 12 Res, Iron Lance, Iron Blade, Iron Sword, Vulnerary. His Javelin broke. Recover Oswin's Javelin from convoy for Marcus. Oswin carries Longbow and Orion's Bolt for Rebecca, Iron Lance, Steel Lance, Horseslayer. Serra has a second Heal staff in use. Eliwood Lv12, 27 HP, low Rapier uses, no Vulnerary. Hector has Wolf Beil (3), Hand Axe, Iron Axe, Torch and one Vulnerary use. Lyn has Mani Katti, Elixir and Vulnerary. Legault Lv12 has Steel Sword, Lockpick (11), Blue Gem, Light Rune and Luna. Check convoy for Lyn's Blue Gem and another Steel Lance. Gold 3330 before sales. Prioritize buying Javelins, Vulneraries, Heal and basic weapons.
+
+**Won on attempt 2, s09.** Marcus found Oleg in the eastern woods beyond the arena, hit twice with Iron Blade, then finished with Iron Sword. Hector held the road and reached Lv13. Ninian got Restore. Lost a northeast village. **Serra died** after healing Marcus within cavalry range in fog. All other deployed units survived. Saved top slot.
 
 ### Chapter 22 — Kinship's Bond
 
 **Agent notes:**
 
-_(none yet)_
+In-game Ch. 21, title s09_0261.png. Preparations s09_0263.png, Defend Nils. Check auto-deployment. Bring Lyn for Rath and Eliwood for Heath if available. Look for a replacement healer and distribute Vulneraries. Protect Nils from ranged attacks.
+
+830 gold. Bought Heal, Hand Axe and four Javelins. Two Javelins, Heal and Hand Axe sent to Merlinus. One Javelin was on Serra. Marcus Lv10 has a fresh Javelin, Iron Sword, Iron Blade (1), Iron Lance and Vulnerary (2). Hector Lv13 Str17 Def14 has Hand Axe, low Iron Axe, Wolf Beil (2), Torch and Vulnerary (1). Eliwood has Iron Sword and Rapier (1). Check Oswin's lance uses and give him a Javelin. Ninian can dance to refresh allies. Keep her out of enemy range.
+
+s10 attempt 1 deployed only the three required lords, Marcus and Oswin plus automatic Isadora and Merlinus. No other healer on roster. Sent Orion's Bolt and Longbow to convoy for two Javelins on Oswin. Isadora has Silver Sword, Short Spear and Angelic Robe. Two-wide stair directly below Nils is the only approach. Rath arrives in northeast on turn 2, accessible by sending Lyn down to stairs turn 1 and east along north edge of main hall turn 2.
+
+s10 recruited Rath turn 3 with Lyn, then Rath rescued Lyn and rode north into the northeast room. Dropped her along the top wall. Rath killed the wyvern that followed. Turn 4 Marcus used Javelin to clear the wyvern two squares below Oswin, then Hector went straight down 5 to talk to Heath. Heath rescued Hector and flew north. Turn 6 pulled everyone in center back to stairs. Hector with Hand Axe on left and Marcus with Javelin on right. Isadora traded Short Spear and Angelic Robe to Marcus for Iron Lance and Iron Sword.
+
+**Won on attempt 2 (s14 picked it up on turn 5).** Nils was never touched. **Isadora died on turn 10** and took the Silver Sword, Angelic Robe and a Brave Axe with her (checked the item list: the axe is gone). My mistake: I sent her west alone with 24 HP to kill an archer, while a mage, an archer and a pegasus were in range there plus the ballistae.
+
+What worked: Hector and Oswin held the two-wide stairs in front of Nils. Oswin (Short Spear) and Marcus (Javelin) attack from 2 tiles away, so knights, wyverns and pegasi cannot counter. Knights are so slow that Oswin and Hector double them. A lord steps out, kills, then a mounted unit rescues them. Enemies thinned out by turn 8. Rath's bow does about 20 to wyverns.
+
+Mistakes to avoid (any chapter):
+
+- **Rescue and Trade pick a default target.** Never press A twice. Look at the name shown first. Rath picked up Marcus instead of Lyn and left her stranded.
+- The "x2" marker hides the last digit of Mt in the forecast. "1?" x2 was 10, not 16. Work it out from Atk minus Def.
+- Before leaving anyone in the open, add up every enemy that can reach them, including mages, archers and ballistae. Do not rely on them "probably" missing.
+- Check HP of front-line units every turn. Hector dropped from 23 to 8 in one enemy phase, Marcus from 38 to 15.
+
+Control tips: mounted units can move again after rescue, drop or using an item, but NOT after trading only (Isadora could not). You can trade and then use an item or attack in the same action. Trading changes weapon order: the first usable weapon is the equipped one. When all units have acted the turn ends by itself. Start skips the ending scene straight to the save screen. The title card needs no button.
 
 ### Chapter 23 — Living Legend
 
 **Agent notes:**
 
-_(none yet)_
+In-game Ch. 22, title card s14_0292.png, Preparations s14_0295.png. Objective: **Defeat enemy**. Desert map. Not started, nothing rearranged.
+
+8 slots, currently auto-filled: Eliwood, Hector, Lyn, Marcus, Oswin, Matthew, Kent, Rebecca. Bench: Dorcas, Sain, Erk, Lowen, Bartre, Florina, Wil, Rath, Dart, Legault, Ninian, Heath. Serra and Isadora are dead, so there is no healer.
+
+Ideas from general knowledge, not checked in this run: sand slows horses and armour badly, while fliers and magic users move freely. Consider Heath, Florina and Erk over Kent and Oswin. Deserts in this game hide items in the sand, and thieves find them best, so Matthew or Legault may be worth a slot.
+
+Do the item trades first:
+
+- Eliwood Lv13: Iron Sword (9), Rapier (1), and he is carrying 2 full Javelins and an Iron Lance (15) that he cannot use. Hand them out.
+- Marcus: Javelin (about 3 left), Elixir (2). Needs a new weapon. Oswin: Short Spear (1), Vulnerary (1). Needs a new weapon.
+- Hector Lv14: Iron Axe (7), Wolf Beil (2), Torch (4), no Vulnerary. His Hand Axe broke. The item list shows four other Hand Axes, two Steel Axes, a Hammer and a Swordreaver.
+- Lyn: Mani Katti (under 24), Longsword (18), Iron Sword (46). Rath: Short Bow (18), Longbow (20), Light Rune. Heath: Axereaver (15), Javelin (19), Mine.
+- Ninian: Ninis's Grace, Elixir (3), Restore. Convoy: Steel Lances (22 and 30), Horseslayer, Iron Lance (14), Heal, Unlock, Orion's Bolt, Blue Gem (sell it). Gold 830.
+
+**Won on attempt 1, s15, turn 8. Nobody died.** Fielded Eliwood, Hector, Lyn, Marcus, Oswin, Rath, Legault, Ninian, plus Merlinus.
+
+What worked: we held the grass at the east edge and let the level 9 bandits cross the sand to us. Two green allies (Pent from turn 1, Hawkeye from the end of turn 1) killed most of the map. Marcus barely takes magic damage.
+
+What we missed: Paul's White Gem was lost because he died in an enemy/ally phase and none of our units got the credit (probably Hawkeye). The house in the south says something good is buried near the bones; the fight ended before Legault got there. If this chapter is ever replayed, send Legault west early and kill Paul ourselves. The Genesis side quest was not offered; I don't know why.
+
+Lessons (any chapter):
+
+- **Green allies steal kills and drops.** Reach a boss with a drop before they do.
+- **Ninis's Grace** (Ninian's Dance menu) seems to give +10 Def and Res for a turn. The game only says "increases". Marcus was never hit while he had it, so the size is untested.
+- Plain Dance only works on a unit that has already acted. The target defaults to someone else sometimes, so read the name.
+- Dance lets Lyn kill twice: Mani Katti hits about 28 x2 on cavalry and nomads.
+- Enemies holding a 1-range weapon cannot counter bows, Javelins or Hand Axes.
+- Bows on wyverns did only 9 x2 with Rath's Short Bow. Soften them with a Javelin first.
+- In deep sand foot units and horses moved only 2 to 3 tiles. Mages and shamans are not slowed.
+- Preparations > Trade: "Trnsfr" is the convoy, "Trd" is trading with another unit, including benched ones. The menu remembers its last position.
+- The first item may not be a weapon. Item > Equip is free, and a unit can equip, then use an item, in the same action.
 
 ### Chapter 23x — Genesis (gaiden)
 
@@ -348,31 +416,187 @@ _(none yet)_
 
 **Agent notes:**
 
-_(none yet)_
+In-game Ch. 23, title card s15_0281.png, Preparations s15_0284.png. Objective: **Defeat Lloyd** (the Lloyd version). Not started, nothing rearranged, map not looked at.
+
+**12 slots.** The auto-fill includes Eliwood, Hector, Lyn, Marcus, Oswin, Rath, Legault, Ninian, Matthew, Kent, Rebecca, Dorcas. **Hawkeye has joined (Berserker Lv4, 50 HP) but is on the bench. Field him** in place of Matthew or Rebecca. Check his weapons first.
+
+Do before starting:
+
+- **Rath is Lv10 and carries Orion's Bolt.** He should be able to promote with it (Preparations > Trade > Rath > Use). Not tried yet.
+- Eliwood now carries **Afa's Drops** (1), received after the last chapter. Press R on it to read what it does, then use it on someone we will keep.
+- Sell the 2 Blue Gems in the convoy (gold was 830). Still no healer, so buy Vulneraries if there is a shop.
+
+Items: Marcus Lv11: Axereaver (15, good against axe users), Elixir (1), Javelin (18), Iron Sword (37). Oswin Lv3: Javelin (16), Iron Lance (15), Steel Lance (30), Vulnerary (1). Hector Lv14: Hand Axe (19), Wolf Beil (2), Iron Axe (7), Steel Axe (28), Vulnerary (2). Eliwood Lv13: Iron Swords (7 and 43), Rapier (1), Elixir (3). Lyn Lv14: Mani Katti (under 21), Longsword (18), Iron Sword (46), 2 Vulneraries (1 use each). Rath: Iron Bow (about 40), Short Bow (15), Longbow (20). Legault: Steel Sword (29), Iron Sword (27). Ninian Lv2: Ninis's Grace (14), Restore.
+
+**s16 prep, attempt 1:** Rath promoted (Nomad Trooper). Afa's Drops used on Eliwood. Sold both Blue Gems and Luna: 13455 gold. Hawkeye (Killer Axe, now also a Hand Axe) and Erk in for Matthew and Rebecca. Kent has Iron Lance, Steel Lance, Horseslayer, Torch. Rath also has an Iron Sword (7).
+
+**Map (19x19, fog of war; x from left, y from top, starting at 0):** we start in the southwest, around x 0-8, y 15-18. Two monks (Lv10, Shine) stand at about (3,10) and (5,10). (6,9) and (7,10) are FORTS, not shops. A river splits the map, bridges at about (13,5) and (16,5). Ballistae at (8,4) and (15,11).
+
+- **Real shops are in the southeast:** Vendors at (16,18) (Vulnerary, Heal, Mend, Restore) and (17,17) (tomes); Armories at (14,16) (iron weapons, Javelin, Hand Axe) and (13,16) (steel weapons, Lancereaver, Axereaver, Swordreaver). Break the snag at (9,17) with an axe (20 damage) to bridge the river there.
+- **Snipers with Silver Bows climb onto both ballistae** (range 3-10). When a ballista sprite disappears in the fog, someone is on it. The one that vanished from (8,4) on turn 3 is probably what shot **Ninian (gone, turn 3)** from exactly 10 tiles. My mistake: I left her in the open at (3,9) with 15 HP.
+- **Wallace** starts the map as a green ally at (16,11) and died on turn 3 before Lyn could get near. Saving him would need someone across the river by turn 2.
+- A mercenary at (7,4) carried a Red Gem, but it did not drop. Steal it with Legault next time.
+- Turn 3: three wyverns fly in from the northwest. Turn 4: five Lv15 myrmidons line up at x=6, y=4-7. Lances beat swords, so Marcus and Kent hold the two forts.
+- Bought: 8 Vulneraries (3 on Hawkeye, 5 in the convoy), 3 Javelins (convoy); Dorcas carries a Steel Bow (for Rath), a Swordreaver and a Steel Sword. Gold 6435.
+
+Benched units gave up gear: Kent has no sword (only a Hand Axe he cannot use and a Torch), Wil has no bow, Heath has only a Javelin (19) and a Mine. Sain has no weapon. Matthew has no sword but holds a **Hero Crest**. Re-arm anyone you field. Convoy (before this chapter's sales and purchases): Steel Lance (22), Iron Lance (14), Horseslayer (10), Iron Blade (1), Lockpick, 2 Light Runes, 2 Blue Gems, Luna, Heal.
+
+**Won on attempt 1, s16, turn 10. Ninian was lost on turn 3; everyone else we fielded survived.** (Wallace, a green ally, also died.) I chose to play on without her instead of restarting, and the save after the win makes that permanent.
+
+What happened from turn 5 on:
+
+- The map is taller than 19 rows. It continues at least 6 rows north of the y=0 used above, with a castle in the far northwest around x 6-8. Two forts sit at about (10,0) and (10,-1); enemies stood on them. Every turn brought more level 10 myrmidons and Shine monks from the north, and a few pairs from the west edge around (0,9)-(0,10).
+- **Lloyd walked out and attacked Marcus at (8,3) in the enemy phase of turn 9.** There was no need to reach the castle. Lloyd: Swordmaster Lv12, HP 41, Str 18, Spd 19, Def 8, Res 15, Silver Sword (attack 31, crit 24, range 1 only), avoid 54, holds a Red Gem. Legault got no Steal command, presumably because he is slower.
+- Marcus's counters and Javelin took him to 5 HP, Oswin's Javelin missed (58%), Hawkeye's Swordreaver (75% shown) killed him.
+- The village at (13,9) gives an **Earth Seal**. The house at (17,8) is only a scene with Nino. Houses at (5,4) and (2,9) were not visited.
+
+Lessons (any chapter):
+
+- **Keep weak units more than 10 tiles from any ballista** in fog, even one that looks empty.
+- **Marcus with a Javelin was the best unit on the map.** Myrmidons did 0 to 2 damage to him, and he often killed 22-23 HP enemies in one throw. Lloyd still cut him to 16/40.
+- **Read the forecast for "x2" on the enemy's side.** Kent at 11 HP would have been doubled for 12.
+- The Swordreaver on Hawkeye beats swords: myrmidons did 0 damage to him. Plain axes are poor against swords (Hector 59-67%, Dorcas 45%).
+- Attack a sword-only boss from range 2 first; he cannot counter.
+- There is still no healer. Forts gave Kent a few HP per turn. Elixirs are now used up.
 
 ### Chapter 25 — Crazed Beast
 
 **Agent notes:**
 
-_(none yet)_
+Not played. The game went from in-game Ch. 23 (heading 24) straight to in-game Ch. 24, Unfulfilled Heart (heading 26). So from here on **the in-game number is TWO lower than the headings**, not one. Always go by the title.
 
 ### Chapter 26 — Unfulfilled Heart
 
 **Agent notes:**
 
-_(none yet)_
+In-game Ch. 24, title card s16_0586.png, Preparations s16_0588.png. Objective: **Survive** (number of turns not checked). Not started: map, unit slots and enemies not looked at, nothing rearranged.
+
+Do before starting:
+
+- **Lyn carries an Earth Seal.** Move it by Preparations > Trade. I expect it promotes most ordinary classes from Lv10, but I have not read its description, so press R on it. Kent (Lv11 or 12) is my suggestion. Matthew holds a Hero Crest.
+- **Ninian is probably gone for good.** Check the unit list. If she is gone, her Ninis's Grace and Restore are probably gone too.
+- **Hand out healing:** nobody but Hawkeye (3+1 uses), Dorcas (2), Lyn (1) and possibly Oswin (1) has a Vulnerary. The convoy should have 5 full Vulneraries and a single-use one, plus 3 Javelins.
+- Gold was 6435 and nothing was bought or sold after that.
+
+Weapons at the end of Ch. 23 (last seen, may be off by one or two): Marcus Javelin 5, Axereaver 8, Iron Sword 35 (**give him a new Javelin**). Hector Hand Axe 16, Iron Axe 5, Wolf Beil 2, Steel Axe 28. Lyn Iron Sword 41, Mani Katti 16, Longsword 18. Eliwood Iron Sword about 42, Rapier 1. Hawkeye Swordreaver 7, Hand Axe 18, Killer Axe 19. Oswin Javelin 14, Iron Lance 14, Steel Lance 30. Kent Steel Lance 16, Iron Lance 4, Horseslayer 10, Torch 5. Rath Iron Bow 28, Short Bow 15, Longbow 20, Iron Sword 6. Legault Steel Sword 24, Iron Sword 25. Erk Fire 36, Thunder 25. Dorcas Steel Axe 21, Hand Axe 16, Steel Bow (for Rath), Steel Sword.
+
+**s17 prep, attempt 1 (saved in the top slot on Preparations, so a restart keeps it):** Kent promoted to Paladin with the Earth Seal. Heath and Florina replace Matthew and Rebecca. Gear handed out: Javelins (20) to Marcus, Kent, Sain; Hand Axe to Oswin; Steel Bow to Rath; full Vulneraries to Marcus, Kent, Oswin, Hector, Eliwood; Eliwood also has 2 Light Runes.
+
+**Map (21x27, no fog; x from left, y from top, starting at 0):** we start in three groups. Lords at (9-11,10) in the north, alone and fixed in place. Centre group around (9-11,17-19), east group around (17-19,15-17) with the tents. The other slots can be swapped in Formation. A peak wall (y 12-15) cuts the lords off; only brigands and fliers cross it. Armory (19,4), vendor (20,4). About 35 enemies, nearly all Lv 11 with Atk 13-22.
+
+- **Vaida, (2,2): Atk 37, Spd 22, Def 25, Res 20, HP 60, Spear range 1-2, move 8.** She doubles nearly everyone and two hits kill Marcus, Oswin or any lord. Only Hawkeye with an axe should survive a round (about 44 of 50). When she starts moving is not known yet.
+- Northeast: sage Atk 26 (Elfire), 3 monks, Lv18 shaman with Nosferatu (drops), 2 wyverns. A southwest Lv18 cavalier has an Armorslayer and a Knight Crest (not a drop, steal it).
+- Plan: fly the lords south over the peaks with Heath and Florina on turns 1-2, then hold the east nook near the tents.
+
+**s19 (attempt 1, picked up on turn 1; survive 11 turns).** Pent (Sage, Physic) and Louise (Sniper, Silver Bow) join in the north on turn 1. Eliwood came with a Heaven Seal: used it on Hector (now Great Lord). Turns 1-3 went very well, about 18 enemies dead, nobody lost.
+
+- Vaida and her two wyverns had not moved by turn 3. Stay more than 10 tiles from (2,2).
+- Pent takes 0 from the monks (Atk 10) and shamans here; only the sage (Atk 26) hurts. He can stand in front of the north mages.
+- The weapon list reorders itself: the last weapon chosen goes to the top. Read the list before pressing A.
+- B B after a trade ends the unit's turn. Press B once, then look.
+
+**Won on attempt 1, s19, after turn 11. Florina died on the turn 8 enemy phase; everyone else survived.** I played on instead of restarting, and the save after the win makes it permanent.
+
+What happened from turn 4 on:
+
+- Vaida, her two wyverns and the shaman at (1,6) never moved in all 11 turns.
+- Turns 7 to 10: wyvern riders arrive in groups at the castle (10-13,3-4), the northeast corner and the southeast corner (19,25)/(20,26). HP 27-29, Atk 17-22, Def about 10-11, Spd 8, move 7, a few with Javelins. No new ones on turn 11.
+- The two southwest nomads at (1,25)/(1,26) only attacked once Kent stood at (5,26); his Javelin killed both. The village there, entrance (1,23), gives a **Hammerne** staff (3 uses, sent to the convoy). Pent can probably use it.
+- Shops in the northeast were never visited.
+
+Two mistakes that cost us Florina, both avoidable:
+
+- **I ended turn 7 by accident.** The cursor was one row off, A opened the map menu, and the rest of the queued presses reached "End". Never queue movement presses after an A unless a screenshot has shown the cursor on the unit.
+- **Carrying someone halves the carrier's Speed.** I sent Florina (20 HP) to rescue Rath, counted on one hit for 15 and she was hit twice. Never leave a weak flier in enemy range while carrying.
+
+What worked:
+
+- **Bait on a forest tile:** Pent (avoid 71 there) and Hector (avoid 54) killed four wyverns in one enemy phase and took almost nothing. Everyone else stood 9 or more tiles away (wyvern move 7 plus 1; 10 for Javelins).
+- **Hawkeye doubles wyverns** and one-rounds them with either axe; they do 0 to 2 damage to him. Louise's Silver Bow kills a wyvern in one shot, and her avoid is 60 on plain ground.
+- Rath's Iron Bow is about 15% more accurate than his Steel Bow.
 
 ### Chapter 27 — Pale Flower of Darkness
 
 **Agent notes:**
 
-_(none yet)_
+In-game Ch. 25, title card s19_0604.png, Preparations s19_0606.png. Objective: **Defeat enemy**. Not started: map, unit slots, enemies and gold not looked at.
+
+Do before starting:
+
+- **Legault holds a Knight Crest.** Meant for Sain, who is only Lv7 (needs Lv10). Oswin and Hector are already promoted. Matthew has a Hero Crest.
+- **Check whether Pent and Louise are in the unit list.** If Pent is here he is our only healer (Physic, about 13 uses left) and our best mage. The Hammerne in the convoy can restore a worn item: candidates are Physic, Louise's Silver Bow (about 11 left) or Hawkeye's Killer Axe (11).
+- Gold should still be 6435; nothing was bought or sold in the last chapter.
+- Erk is Lv9 and Heath Lv7.
+
+Weapons at the end of Ch. 24 (last seen, may be off by a few): Hector Steel Axe under 28, Hand Axe 5, Wolf Beil 2, Vulnerary 2. Hawkeye Killer Axe 11, Hand Axe under 18, Swordreaver 7. Pent Elfire under 10. Oswin Javelin 13, Hand Axe 16, Iron Lance 14. Kent Javelin 9, Horseslayer 10, Steel Lance 11, Iron Lance 4, Vulnerary 2. Marcus Javelins 4 and 20, Axereaver 6, Iron Sword 35, Vulnerary 3. Rath Steel Bow 26, Iron Bow 27, Short Bow 15. Dorcas Hand Axe 12, Steel Axe 19, Halberd 18. Legault Steel Sword 17, Iron Sword 21. Lyn Iron Sword 40, Mani Katti 16, Longsword 18. Eliwood Iron Sword 41, Rapier 1, Vulnerary 3, Light Rune 1, and an Iron Axe (5) for Hector. Erk Thunder 23, Fire 33, Vulnerary 1. Heath Javelin 17, Mine.
+
+**s20 prep, attempt 1 (saved in the top slot on Preparations):** Pent and Louise are on the roster, fielded over Dorcas and Sain. Pent took Fire (40), Heal (30) and Hammerne (3) from the convoy; his Elfire has only 2 uses. Louise has an Iron Bow (45) and a White Gem to sell. Preparations > Trade > unit > **List** shows every item in the army and lets you take it directly.
+
+**Map (25x26, no fog; x from left, y from top, starting at 0):** snow, buildings with locked doors. We start in the southwest, x 3-6, y 18-23. Two ways in: the corridor at y=16 between the buildings to the northeast, and the gap at x 0-1 going north. Visible enemies are nearly all Lv12 with Atk 16-22: 2 wyvern riders and a Wyvern Lord (Atk 28, HP 43) at (11-13,14-16), 2 pegasi and a Falcoknight in the southeast, 2 knights with Axereavers at (15,23)/(17,23), 2 archers at (5,8)/(6,8), cavalry and mercenaries (one Armorslayer, one Lancereaver), 2 brigands in the far west (one Hammer). Five of them drop **Door keys**. Building interiors cannot be seen, so enemies may be hidden inside.
+
+**Seen while playing attempt 1 (turns 1-10):**
+
+- The counter starts at 46 and includes enemies hidden in the buildings. All of them have to die.
+- **Snowstorm:** on some turns everyone's movement is roughly halved, fliers included. Select an enemy to see its real range.
+- Roofs block everyone, fliers too. The corridor at y=16, x 7-8, is one tile wide: put one tough unit there and the enemy queues up behind it.
+- Riders and pegasi keep arriving from the east edge (x 24, y 9-11 and y 20-23), and four wyverns came from the northwest corner on turns 6-7. They come in groups of about 3 or 4.
+- The building right above our start (door (5,14), stairs (5,15)) holds four brigands (Hammer, Poison axe) and a Warrior (HP 47, Atk 29, also a Steel bow). One strong unit on the stairs fights them one at a time.
+- **Turn 10: a blond man in green armour appears in the northeast at about (23,9) as a red unit.** He says he must avenge "our liege, Lord Elbert" and is only pretending to serve the Black Fang. **Do not kill him; try Talk with Eliwood.** Not tried yet.
+
+**s24 (picked up attempt 1 on turn 19, nobody lost at that point):**
+
+- **Harken is recruited** (the man in green armour): Hero Lv8, Brave Sword, Atk 30, hits 4 times. Best killer here. All 14 units alive.
+- Turns 19-21: nine horsemen came from the northeast. Three units in a line at x=15, y=14-16 plug the road between the buildings completely. All that came were killed; 29 enemies left at turn 22.
+- Enemies still visible do NOT move: 4-5 at the northeast door (21,5), two archers (5,8)/(6,8), knights (15,23)/(17,23), a mercenary (23,19). Take them one group at a time. The other ~19 are hidden in the locked buildings.
+- Doors: central (15-16,12), northwest (5-6,6), north (13,4), northeast (21,5), southeast (23,17), south (17,21). Rath and Hawkeye each hold a Door key; Legault took the Lockpick (11) and a Swordreaver (15, for Hawkeye) from Merlinus.
+- In FE terms seen here: **Axereaver is a lance, Lancereaver is a sword, Swordreaver is an axe.** Swords beat Axereavers, plain axes beat Lancereavers.
+- Pent used Hammerne on Eliwood's Rapier (39 uses).
+
+**WON on turn 44, attempt 1, by s24. All 14 fielded units alive.** What was where, if this map is ever replayed (door positions were read by eye and can be off by one column):
+
+- Central building: empty, 2 chests. Northwest: archers and Snipers, who come out through the door and the north stairs once it is open. Northeast: Jerme (Assassin, HP 46, Light Brand, range 1-2) and four myrmidons. Southeast: four mercenaries and a Hero, all swords, range 1. South (door at x=16, not 17): a General (Axereaver, Hand axe) and three knights, two with Killer lances (crit 32).
+- Hawkeye with a Swordreaver in the southeast doorway took 0 damage from a mercenary and killed three enemies, Hero included, in one enemy phase.
+- Oswin with a Short spear held the south doorway; Pent's Elfire killed the General. Eliwood's Rapier killed two knights on counters.
+- Door guards do not move until someone enters their range. They ignored Hawkeye standing just outside it.
+- Snow slows outdoor tiles only; indoor tiles still cost 1.
+- Loot: Light Brand, Bolting, Talisman, Hero crest, White gem.
+
+What went wrong:
+
+- **Rath nearly died twice (6 HP, then 5 HP).** I left him in a doorway near a Poison bow and did not check HP at the start of the turn. Check everyone's HP before moving anyone, every turn.
+- Getting Legault to the chests and back took about 10 turns. He was the only one who could open anything after the Door keys ran out. Keep him with the main group.
+
+Useful techniques:
+
+- **Carry slow or key units on horses.** Rescue, then Give to another rider, then Drop: a rider can still move on after rescuing or handing over. Marcus, Kent and Rath can all carry Legault. After he opens a door, a rider can pull him out the same turn.
+- Pent and Erk can attack over a tank standing in a doorway (range 2). Bows and magic from behind Hawkeye or Oswin are safe against melee enemies.
+- When a full unit finds an item the game asks which one to send to Merlinus. Read the cursor before pressing A.
 
 ### Chapter 28 — Battle before Dawn
 
 **Agent notes:**
 
-_(none yet)_
+In-game Ch. 26, title card s24_0651.png, Preparations s24_0653.png. Objective: **Guard Zephiel**. Not started: map, unit slots and enemies not looked at. The game was saved after Ch. 25 in the top slot, not again on Preparations.
+
+From general knowledge of the game, not checked here: Nino and Jaffar appear on this map and are worth protecting and talking to (Nino with a lord, then Jaffar with Nino), and the gaiden Night of Farewells depends on them surviving. Zephiel's room is far from our start, so the first turns matter.
+
+Do on Preparations:
+
+- **With Merlinus:** Talisman (+2 Res, not used yet; Kent or Hawkeye have low Res), Hero crest (mercenary, fighter or myrmidon Lv10+), Knight crest, Hammer 20, Light rune, White gem to sell. Matthew has a second Hero crest per older notes.
+- **Legault holds Bolting (5).** Give it to Pent. Legault also has the Lockpick (5), Steel sword 17, Iron sword 21, Vulnerary 1.
+- **Harken holds the Light Brand (about 24)** and only about 10 uses of the Brave sword. Give him an ordinary sword (Steel sword 30 is in the convoy).
+- **Vulneraries are nearly gone:** Rath and Oswin have none, most others 1. Gold was 6435 when last seen.
+- Heal is about 18, Physic 8. Pent is still our only healer. Hammerne has at most 2 uses left.
+- Other weapons, last seen or estimated: Pent Elfire about 24, Fire 38 (the earlier "Elfire 2" is out of date). Hawkeye Killer axe 3, Swordreaver 15, the other Swordreaver nearly or fully used. Oswin Short spear about 4, Javelin 9, Iron lance 14. Hector Steel axe under 19, Wolf Beil 2. Eliwood Rapier about 30, Iron sword 40. Erk Thunder about 16, Fire 33. Louise Silver bow 15, Iron bow 37. Rath Steel bow about 18, Short bow 15, Iron bow 26, Iron sword 5. Lyn Iron sword 38, Mani Katti 16, Longsword 18. Kent Horseslayer 6, Steel lance 11, Javelin 7. Marcus Iron sword 33, Axereaver 3, Javelin 11.
+
+**s25 prep, attempt 1 (saved in the top slot on Preparations):** 10 slots: Eliwood, Hector, Marcus, Rath, Legault, Kent, Hawkeye, Louise, Pent, Harken (Lyn, Oswin, Erk benched for speed). Gear is already handed out: Pent has Bolting (5), Hector a Hand axe, Hawkeye a Steel axe (19), Marcus a Steel lance (30) and a second Javelin (20), Harken a Steel sword (30), Rath a Torch (5). Eliwood used the Talisman (Res 5). Fortune only shows support readings, skip it.
+
+**Map (30x28, FOG; x from left, y from top, starting at 0; read by eye):** we start in a courtyard in the north, x 11-17, y 1-5. Zephiel's room is in the centre (x 10-18, y 12-16) with one door, 2 wide, on its SOUTH side at (13-14, 17-19), opening on a hall at y 20-21. Two ways round, both about 50 tiles:
+
+- East: steps at (20,3-5), room, gap south at (26,5-6), hall y 7-11, wide steps at (27-29,12), down x 28-29, steps west at about (27,17), then south and west along the hall.
+- West: steps at (6,3-4), up to (6,1), then down the x 0-2 corridor and east along the hall.
+- Chests: (21,13), (22,14), entered from steps at (21,16-17); and (5,13), (6,13), entered from steps at (5,15-16).
+- Other entrances into the south hall: steps at about (6-8,24) and (20-21,25). Only one enemy visible at the start: a Mage Lv13 (Thunder, Atk 15, HP 22) at (16,9).
 
 ### Chapter 28x — Night of Farewells (gaiden)
 
