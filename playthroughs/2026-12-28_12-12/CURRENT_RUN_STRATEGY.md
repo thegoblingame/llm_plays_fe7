@@ -598,11 +598,48 @@ Do on Preparations:
 - Chests: (21,13), (22,14), entered from steps at (21,16-17); and (5,13), (6,13), entered from steps at (5,15-16).
 - Other entrances into the south hall: steps at about (6-8,24) and (20-21,25). Only one enemy visible at the start: a Mage Lv13 (Thunder, Atk 15, HP 22) at (16,9).
 
+**RESULT: WON on attempt 1 (s25 to s27), turn 15 of 15. KENT DIED on turn 10 and is gone for good, along with the Rescue staff (3), a Javelin and a Steel lance.** Side quest 28x was offered (Nino recruited, then Nino talked to Jaffar) and accepted.
+
+- **Why Kent died:** I put him in front at (9,20) with 30/32 HP, counting only the slow armoured units I could see. Maxime (Paladin, Silver lance, Atk 28, move 8) rode out of the fog. Ursula was probably part of it too: she had already fired Bolting (range 3-10, Atk 30) from out of sight. I did not see the fight itself, so the exact split is unknown. Lesson: in fog, leave a margin for a fast unit and a long-range mage you cannot see.
+- **After each enemy phase, check everyone's HP.** Legault was hit from 29 to 2 by Bolting and I only noticed next turn while reading stats. Watch enemy phases in steps of 150-200 frames.
+- **Bolting users are weak up close.** Ursula (Valkyrie Lv15, HP 36, Def 12, Spd 22) kept Bolting equipped, so she could not counter at range 1-2 and was slow enough for Marcus (Spd 13) to double her. Two rounds of Javelin killed her, no damage taken. She aimed at Legault (lowest Res) both times I saw, so a full-HP low-Res unit that survives one hit works as a decoy.
+- Shamans arrive at the steps at (8,11), one per turn, turns 11 to 13. Mages come from the south-west stairs until the end.
+- Thieves had emptied chests (5,13) and (6,13); Pent killed two of them for the **Brave lance** and **Boots**.
+- Nino's trip: Rath carried her from the south hall west and up the x=2 corridor in two turns, dropped her at (2,10) on turn 14, Talk on turn 15. The last turn is playable.
+- Trading with a unit who is carrying someone also lets you trade with the carried unit (press Right on the target choice).
+
+**Earlier notes, s27, state at turn 9 (superseded where it differs from the result above; attempt 1 picked up on turn 4 of 15):**
+
+- We went the east way and reached the south hall on turn 6. **Eliwood recruited Nino on turn 5** (Talk). She has Elfire and an Elixir. Jaffar is a green ally in the northwest at about (3,10), HP 34. Plan: carry Nino to him by horse and Talk.
+- Zephiel (HP 20, Def 8, Res 13, Silver sword, Elixir) stands on a pillar at (16,14) and can handle one or two level 13 enemies alone: magic does 1-2 to him.
+- His only door is the stairs at (13-14,19). Enemies come along the hall (y 20-21) from the west, about 3 or 4 per turn, including a Hero (HP 40, Atk 22, Steel sword) on turns 7 and 8. Two units at (14,20) and (14,21) plug the hall.
+- Hawkeye (Swordreaver) and Harken (Brave sword) kill the Heroes. Marcus alone lost about 25 HP in two turns.
+- A thief opened a chest in the east room and dropped a **Rescue staff (3)**, now on Kent. Pent used up Bolting.
+- A passage runs along the north, y 9-10, from (14,9) west to (3,10); Pent stands there and can reach Jaffar with Physic.
+
 ### Chapter 28x — Night of Farewells (gaiden)
 
 **Agent notes:**
 
-_(none yet)_
+In-game Ch. 26x, title card s27_0559.png, Preparations s27_0563.png. Objective: **Seize throne**. Not started: map, slots and enemies not looked at. The game was saved after Ch. 26 in the top slot, not again on Preparations. The narration says Nino and Jaffar have joined; I have not checked them in the unit list.
+
+Do on Preparations:
+
+- **Eliwood (Lv 15) holds a Heaven seal**, which promotes him. I have not used it. Waiting for Lv 20 would give more levels, but he is fragile (HP 29).
+- **Pent holds Boots** (+2 Move when used, permanent). Not used. Eliwood or Hector are the obvious candidates.
+- **Brave lance (30) is with Merlinus**: give it to Marcus if his lance rank allows. Also there: Iron axe 5, and the Horseslayer.
+- **Kent is dead.** Healing is only Pent (Physic 6, Heal 18). The Rescue staff and Bolting are gone, and so are the Elixirs. Rath's Torch is used up.
+- Vulneraries are nearly gone: Legault 1, Eliwood 1, Hector 2 by older notes. Buy some if there is a shop.
+
+Weapon uses at the end of Ch. 26 ("about" = counted, not read): Pent Fire 29, Elfire 24. Louise Silver bow 11, Iron bow about 34. Marcus Iron sword 32, Steel lance 30, Javelin about 15. Hawkeye Steel axe about 8, Swordreaver 9 and 4, Killer axe 3. Harken Steel sword 29, Light Brand 25 (Brave sword broke). Rath Iron bow about 23, Steel bow 15, Short bow 15, Iron sword 5. Eliwood Rapier 31, Iron sword 40, Light rune. Legault Steel sword 17, Iron sword 21, Lockpick 5. Nino (Lv 5, HP 19) Elfire about 26. Hector Hand axe, Wolf Beil 2.
+
+**s28 prep, attempt 1 (saved in the top slot on Preparations):** 11 slots: Eliwood, Nino, Hector, Marcus, Rath, Oswin, Hawkeye, Louise, Pent, Harken, Lyn (Legault benched). **The Heaven seal does not work on Eliwood** ("Use" is grey), so Lyn used it: Blade Lord, can use bows (has an Iron bow). Hector used the Boots and has a Hammer. Marcus has the Brave lance, Oswin the Steel lance.
+
+**Map (27x20, no fog; x from left, y from top, starting at 0):** stone platforms in water, joined by cracked tiles. We start at x 0-3, y 6-11 (west edge of the map). Sonia (24,8) on the throne: Sage Lv10, HP 44, Bolting Atk 31 range 3-10, plus Fimbulvetr. Steps to the throne at (23-25,13).
+
+- 9 wyvern riders (HP 30-32, Atk 22-23, Steel lance) and 2 Wyvern Lords (HP 44-46, Atk 34 and 28); 5 pirates who walk on water (Swordreaver, Hand axe, Swordslayer, Poison axe, Devil axe).
+- **Bishop at (2,17) with a Berserk staff** (Lv8; range probably 6) and an Angelic robe; mage at (1,18) with Bolting (Atk 20). Another Bolting mage in the far northeast. Stay at y 9 or less on the start platform to be out of Berserk range (estimate).
+- 2 generals with Silver lances (Atk 31) at (11,12)/(12,13), heroes with Light Brand (drops Blue gem?) and Armorslayer, Sniper, Nomad Trooper, Sage, Druid (Luna).
 
 ### Chapter 29 — Cog of Destiny
 

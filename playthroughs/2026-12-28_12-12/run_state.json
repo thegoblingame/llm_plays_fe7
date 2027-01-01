@@ -1,9 +1,9 @@
 {
-  "model": "gpt-6.3-astra",
+  "model": "claude-opus-5-6",
   "effort": "high",
-  "agent": "codex",
+  "agent": "claude",
   "mode": "eliwood",
-  "current_chapter": "Chapter 28 — Battle before Dawn",
+  "current_chapter": "Chapter 28x — Night of Farewells (gaiden)",
   "attempts": 1,
   "completed": [
     {
@@ -55,6 +55,11 @@
       "chapter": "Chapter 27 — Pale Flower of Darkness",
       "attempts": 1,
       "session": "s24"
+    },
+    {
+      "chapter": "Chapter 28 — Battle before Dawn",
+      "attempts": 1,
+      "session": "s27"
     }
   ]
 }
