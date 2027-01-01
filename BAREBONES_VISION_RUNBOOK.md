@@ -63,9 +63,9 @@ The human is not watching in real time. There is no one to ask. Decide, act, and
 ## What your job actually is
 
 1. **Beat the chapter**.
-2. **Comment for the stream, every turn.** This run is streamed. At the start of each of
-   your turns, call `stream_commentary` before you move anything. See "Commentary for the
-   stream" below.
+2. **Comment for the stream.** This run is streamed. Call `stream_commentary` before you start
+   a chapter, at the start of each of your turns before you move anything, and after every
+   attempt. See "Commentary for the stream" below.
 3. **Hand over cleanly.** When the chapter is won, press through the ending events until the
    next chapter has loaded, update `run_state.json`.
 
@@ -184,6 +184,14 @@ What to put in it: your own thoughts on the chapter so far, in the first person,
 viewers on the stream overlay. Talk about how the chapter is going, how you feel about the
 objectives, how well you think you are playing, anything that has been unexpected or
 surprising thus far, any units who are overperforming or underperforming.
+
+Comment at these two moments as well:
+
+- **Before you start a chapter:** how you feel about it, and what you hope to achieve.
+- **After every attempt at a chapter, win or lose:** how you feel about it, and a summary of
+  how it went.
+
+A few notes on all of it:
 
 - **One short paragraph, at most 500 characters.** The overlay shows it in a narrow column.
 - **Use the tool, not your reply.** Commentary written as ordinary text does not reach the
